@@ -1,0 +1,2588 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="canopy">
+  <title>南勢阿美語單字詞探險站｜國小中年級小組合作自學網站</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&family=Literata:ital,opsz,wght@0,7..72,400..700;1,7..72,400..600&family=Noto+Sans+TC:wght@400;500;700&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Canopy earth strata) */
+      --background: #faf6ef;
+      --surface-container-low: #f0eae0;
+      --surface-container: #e8e0d2;
+      --surface-container-high: #ddd3c2;
+
+      /* Ink */
+      --on-surface: #2a302b;
+      --on-surface-variant: #4a524b;
+
+      /* Lines */
+      --outline: #737872;
+      --outline-variant: #cbc5b8;
+
+      /* Accents */
+      --primary: #366948;
+      --on-primary: #ffffff;
+      --primary-container: #d8efe0;
+      --on-primary-container: #1f4d30;
+      --leaf-mid: #4a7c59;
+      --secondary: #5c635c;
+      --tertiary: #8f5822;
+      --tertiary-container: #f2d4a7;
+      --on-tertiary-container: #6e3f0c;
+      --error: #b83230;
+      --on-error: #ffffff;
+      --error-container: #fde8e7;
+      --on-error-container: #7a1c1a;
+
+      /* Data series */
+      --data-1: #366948;
+      --data-2: #8f5822;
+      --data-3: #a85438;
+      --data-4: #4b6b78;
+      --data-context: #b5b0a3;
+
+      /* Fonts (Noto Sans TC first for Traditional Chinese legibility) */
+      --font-headline: 'Noto Sans TC', 'Literata', serif;
+      --font-body: 'Noto Sans TC', 'Nunito Sans', sans-serif;
+      --font-label: 'Geist Mono', 'Noto Sans TC', monospace;
+
+      /* Shape */
+      --rounded: 0.625rem;
+      --rounded-lg: 1rem;
+      --rounded-full: 9999px;
+
+      /* Style effects */
+      --shadow-soft: 0 4px 20px rgb(42 48 43 / 0.06);
+      --shadow-soft-hover: 0 8px 28px rgb(42 48 43 / 0.09);
+      --border-soft: 1px solid rgb(203 197 184 / 0.65);
+      --focus-glow: 0 0 0 4px rgb(54 105 72 / 0.22);
+
+      /* Shared tokens */
+      --positive: #27673e;
+      --positive-container: #d8efe0;
+      --warning: #8f5822;
+      --focus: #366948;
+
+      /* Narrative type scale (accessible >= 16px body) */
+      --display-size: clamp(2rem, 1.4rem + 2.4vw, 3.25rem);
+      --headline-size: clamp(1.5rem, 1.2rem + 1.2vw, 2.125rem);
+      --subhead-size: clamp(1.1875rem, 1.05rem + 0.5vw, 1.45rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.85rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html {
+      scroll-behavior: smooth;
+      overflow-x: clip;
+    }
+    body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      letter-spacing: 0;
+      overflow-wrap: break-word;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+      box-shadow: var(--focus-glow);
+    }
+
+    /* Skip link */
+    .skip-link {
+      position: absolute;
+      left: var(--space-md);
+      top: -100px;
+      z-index: 100;
+      background: var(--primary);
+      color: var(--on-primary);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-weight: 700;
+      text-decoration: none;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+    }
+    .skip-link:focus {
+      top: var(--space-md);
+    }
+
+    /* Page layout */
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding: var(--space-lg);
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Typography */
+    h1, h2, h3, h4 {
+      font-family: var(--font-headline);
+      color: var(--on-surface);
+      margin-top: 0;
+      line-height: 1.25;
+      font-weight: 700;
+    }
+    h1 { font-size: var(--display-size); margin-bottom: var(--space-md); }
+    h2 { font-size: var(--headline-size); margin-bottom: var(--space-sm); }
+    h3 { font-size: var(--subhead-size); margin-bottom: var(--space-sm); }
+    h4 { font-size: 1.125rem; margin-bottom: var(--space-xs); }
+    p { margin-top: 0; margin-bottom: var(--space-md); max-width: 68ch; }
+
+    .kicker {
+      display: inline-block;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--tertiary);
+      background: var(--tertiary-container);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      margin-bottom: var(--space-sm);
+    }
+    .source-tag {
+      display: inline-block;
+      font-family: var(--font-body);
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--on-surface-variant);
+      background: var(--surface-container);
+      padding: 2px var(--space-sm);
+      border-radius: 6px;
+      margin-inline-end: var(--space-xs);
+    }
+    .tag-suggest {
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+    }
+    .tag-mismatch {
+      background: var(--error-container);
+      color: var(--on-error-container);
+    }
+    .tag-missing {
+      background: var(--surface-container-high);
+      color: var(--on-surface);
+    }
+
+    /* Canopy cards */
+    .card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      border: 0;
+    }
+    .card.is-leaf-highlight {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .card.is-leaf-highlight h2,
+    .card.is-leaf-highlight h3,
+    .card.is-leaf-highlight p {
+      color: var(--on-primary-container);
+    }
+    .card-interactive {
+      background: var(--background);
+      border: var(--border-soft);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--shadow-soft);
+    }
+
+    /* Almanac rhythm / progress strip */
+    .season-strip {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      border: var(--border-soft);
+    }
+    .season-cells {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    .season-cell {
+      font-family: var(--font-label);
+      font-size: 0.875rem;
+      font-weight: 700;
+      min-width: 44px;
+      min-height: 44px;
+      padding: 0 var(--space-sm);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: var(--rounded);
+      background: var(--surface-container-high);
+      color: var(--on-surface);
+      text-decoration: none;
+      transition: transform var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+    }
+    .season-cell:hover {
+      transform: translateY(-2px);
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+    }
+    .season-cell.is-prep {
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+    }
+    .season-cell.is-peak {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+
+    /* Progress bar */
+    .progress-wrap {
+      width: 100%;
+      background: var(--surface-container-high);
+      border-radius: var(--rounded-full);
+      height: 16px;
+      overflow: hidden;
+      margin: var(--space-sm) 0;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--primary);
+      border-radius: var(--rounded-full);
+      transition: width var(--dur-long) var(--ease-out);
+    }
+
+    /* Navigation bar */
+    .site-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-top: var(--space-md);
+    }
+    .nav-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      min-width: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.95rem;
+      transition: background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .nav-pill:hover {
+      background: var(--primary);
+      color: var(--on-primary);
+      transform: translateY(-1px);
+    }
+
+    /* Buttons (all >= 44x44px touch target) */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      min-width: 44px;
+      padding: 0.625rem 1.125rem;
+      border-radius: var(--rounded);
+      border: 2px solid transparent;
+      font-weight: 700;
+      font-size: 1rem;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .btn:active {
+      transform: translateY(1px);
+    }
+    .btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+      transform: none;
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: var(--on-primary-container);
+      box-shadow: var(--shadow-soft);
+    }
+    .btn-secondary {
+      background: var(--surface-container);
+      color: var(--on-surface);
+      border-color: var(--outline-variant);
+    }
+    .btn-secondary:hover:not(:disabled) {
+      background: var(--surface-container-high);
+    }
+    .btn-accent {
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      border-color: var(--tertiary);
+    }
+    .btn-accent:hover:not(:disabled) {
+      background: var(--tertiary);
+      color: var(--on-primary);
+    }
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-top: var(--space-md);
+      align-items: center;
+    }
+
+    /* Notice / Callout boxes */
+    .callout {
+      padding: var(--space-md) var(--space-lg);
+      border-radius: var(--rounded);
+      border-left: 5px solid var(--primary);
+      background: var(--surface-container-low);
+      margin-bottom: var(--space-md);
+    }
+    .callout-warning {
+      border-left-color: var(--tertiary);
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+    }
+    .callout-error {
+      border-left-color: var(--error);
+      background: var(--error-container);
+      color: var(--on-error-container);
+    }
+    .callout-warning h3, .callout-warning h4, .callout-warning p {
+      color: var(--on-tertiary-container);
+    }
+    .callout-error h3, .callout-error h4, .callout-error p {
+      color: var(--on-error-container);
+    }
+
+    /* Asymmetric grids & container queries */
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: center;
+    }
+    .two-col {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-lg);
+    }
+    .asym-col {
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .vocab-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .card-wrapper { container-type: inline-size; }
+    @container (min-width: 520px) {
+      .unit-split {
+        display: grid;
+        grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+        gap: var(--space-lg);
+        align-items: start;
+      }
+    }
+    @container (max-width: 519px) {
+      .unit-split {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: var(--space-md);
+      }
+    }
+
+    /* Vocabulary Cards */
+    .vocab-card {
+      background: var(--background);
+      border: var(--border-soft);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      box-shadow: var(--shadow-soft);
+    }
+    .vocab-word {
+      font-family: var(--font-label);
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--primary);
+      word-break: keep-all;
+    }
+    .vocab-zh {
+      font-size: 1.0625rem;
+      font-weight: 700;
+      color: var(--on-surface);
+    }
+    .vocab-meta {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Dialogue box */
+    .dialogue-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .dialogue-item {
+      background: var(--background);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      border: var(--border-soft);
+    }
+    .speaker-badge {
+      display: inline-block;
+      font-family: var(--font-label);
+      font-size: 0.875rem;
+      font-weight: 700;
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      padding: 2px var(--space-sm);
+      border-radius: 6px;
+      margin-bottom: var(--space-xs);
+    }
+    .amis-line {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 1.0625rem;
+      color: var(--on-surface);
+      margin-bottom: var(--space-xs);
+    }
+    .zh-line {
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    /* Interactive Question Styles */
+    .quiz-option {
+      width: 100%;
+      text-align: left;
+      justify-content: flex-start;
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border: 2px solid var(--outline-variant);
+      min-height: 48px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      transition: background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .quiz-option:hover:not(:disabled) {
+      background: var(--surface-container);
+      box-shadow: var(--shadow-soft);
+    }
+    .quiz-option.is-correct {
+      background: var(--positive-container);
+      color: var(--on-primary-container);
+      border-color: var(--positive);
+    }
+    .quiz-option.is-wrong {
+      background: var(--error-container);
+      color: var(--on-error-container);
+      border-color: var(--error);
+    }
+
+    .feedback-box {
+      margin-top: var(--space-md);
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      border: 2px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      display: none;
+    }
+    .feedback-box.is-visible { display: block; }
+    .feedback-box.is-success {
+      background: var(--positive-container);
+      color: var(--on-primary-container);
+      border-color: var(--positive);
+    }
+    .feedback-box.is-error {
+      background: var(--error-container);
+      color: var(--on-error-container);
+      border-color: var(--error);
+    }
+    .feedback-box.is-hint {
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      border-color: var(--tertiary);
+    }
+
+    /* Matching Grid */
+    .match-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-md);
+    }
+    .match-col {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .match-btn {
+      min-height: 48px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: 2px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      font-weight: 700;
+      cursor: pointer;
+      text-align: left;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .match-btn.is-selected {
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      border-color: var(--tertiary);
+    }
+    .match-btn.is-matched {
+      background: var(--positive-container);
+      color: var(--on-primary-container);
+      border-color: var(--positive);
+    }
+
+    /* Ordering tokens */
+    .order-tray {
+      min-height: 60px;
+      padding: var(--space-sm);
+      border-radius: var(--rounded);
+      border: 2px dashed var(--outline);
+      background: var(--surface-container-low);
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+      margin-bottom: var(--space-md);
+    }
+    .token-pool {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .word-chip {
+      min-height: 44px;
+      min-width: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      border: 2px solid var(--primary);
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .word-chip.is-used {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    /* Input spelling field */
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      margin-top: var(--space-md);
+    }
+    .field-label {
+      font-weight: 700;
+      color: var(--on-surface);
+    }
+    .text-input {
+      min-height: 48px;
+      padding: var(--space-sm) var(--space-md);
+      border: 2px solid var(--outline);
+      border-radius: var(--rounded);
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-size: 1.0625rem;
+      max-width: 360px;
+    }
+
+    /* Group checklist & self assessment */
+    .check-row {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      min-height: 48px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      background: var(--background);
+      border: var(--border-soft);
+      cursor: pointer;
+    }
+    .check-row input[type="checkbox"],
+    .check-row input[type="radio"] {
+      width: 24px;
+      height: 24px;
+      accent-color: var(--primary);
+      flex-shrink: 0;
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      border-radius: var(--rounded);
+      border: var(--border-soft);
+      background: var(--background);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.96rem;
+      text-align: left;
+    }
+    th {
+      background: var(--surface-container-low);
+      font-family: var(--font-label);
+      font-weight: 700;
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: 2px solid var(--outline-variant);
+      color: var(--on-surface);
+      white-space: nowrap;
+    }
+    td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--border-soft);
+      vertical-align: top;
+      color: var(--on-surface);
+    }
+    tr:last-child td { border-bottom: 0; }
+
+    /* SVG illustration box */
+    .illus-box {
+      background: var(--background);
+      border: var(--border-soft);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      text-align: center;
+    }
+    .illus-box svg {
+      width: 100%;
+      height: auto;
+      max-height: 240px;
+      display: block;
+      margin: 0 auto;
+    }
+    .illus-caption {
+      font-size: 0.9rem;
+      color: var(--on-surface-variant);
+      margin-top: var(--space-sm);
+      margin-bottom: 0;
+    }
+
+    /* Operation log */
+    .log-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: var(--space-xs);
+      max-height: 220px;
+      overflow-y: auto;
+    }
+    .log-item {
+      padding: var(--space-xs) var(--space-sm);
+      background: var(--background);
+      border-radius: 6px;
+      border: var(--border-soft);
+      font-size: 0.9375rem;
+    }
+
+    /* Details disclosure */
+    details {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      border: var(--border-soft);
+      margin-top: var(--space-md);
+    }
+    summary {
+      font-weight: 700;
+      cursor: pointer;
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+    }
+
+    /* Mobile breakpoint */
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-lg);
+      }
+      .hero-grid, .two-col, .asym-col, .match-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .season-strip {
+        padding: var(--space-md);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">跳至主要學習內容</a>
+
+  <div class="page-grid">
+    <!-- 1. 首頁導語、網站名稱、學習目標與操作說明 -->
+    <header class="card is-leaf-highlight" aria-labelledby="site-title">
+      <div class="hero-grid">
+        <div>
+          <span class="kicker">國小中年級・3至4人小組合作・總時數160分鐘（建議配置）</span>
+          <h1 id="site-title">南勢阿美語單字詞探險站</h1>
+          <p>
+            歡迎來到「南勢阿美語單字詞探險站」！這是一個專為國小中年級同學設計的互動自學網站。
+            我們會跟著《01_南勢阿美生活會話第一冊conversation_book.pdf》裡的角色一起走進部落、家庭、餐廳與海邊，
+            透過 3 至 4 人小組輪流朗讀與闖關，認識實用的南勢阿美語生活單字詞與日常對話。
+          </p>
+          <p class="vocab-meta">
+            <span class="source-tag">核心語料來源：01_南勢阿美生活會話第一冊conversation_book.pdf（第1–30課）</span>
+            <span class="source-tag tag-suggest">教學設計建議：4節×40分鐘小組自學路線</span>
+          </p>
+        </div>
+        <div class="illus-box">
+          <svg viewBox="0 0 360 220" role="img" aria-labelledby="svg-hero-title svg-hero-desc">
+            <title id="svg-hero-title">部落迎賓樹下學習情境插圖</title>
+            <desc id="svg-hero-desc">四位國小中年級學生圍坐在部落大樹與木屋旁，拿著南勢阿美語詞卡一起討論學習的溫暖向量插圖。</desc>
+            <rect x="0" y="0" width="360" height="220" rx="14" fill="var(--background)"/>
+            <path d="M0 170 Q90 150 180 165 T360 160 L360 220 L0 220 Z" fill="var(--primary-container)"/>
+            <circle cx="295" cy="48" r="24" fill="var(--tertiary-container)"/>
+            <rect x="42" y="95" width="76" height="65" rx="6" fill="var(--surface-container)" stroke="var(--on-surface)" stroke-width="2"/>
+            <polygon points="34,98 80,62 126,98" fill="var(--tertiary)" stroke="var(--on-surface)" stroke-width="2"/>
+            <rect x="68" y="122" width="22" height="38" rx="3" fill="var(--primary)"/>
+            <rect x="242" y="105" width="14" height="58" rx="4" fill="var(--on-tertiary-container)"/>
+            <circle cx="249" cy="92" r="32" fill="var(--primary)"/>
+            <circle cx="228" cy="100" r="22" fill="var(--leaf-mid)"/>
+            <circle cx="272" cy="100" r="22" fill="var(--leaf-mid)"/>
+            <!-- Four students sitting in a cooperative circle -->
+            <circle cx="145" cy="135" r="14" fill="var(--tertiary-container)" stroke="var(--on-surface)" stroke-width="2"/>
+            <path d="M131 168 Q145 148 159 168 Z" fill="var(--primary)"/>
+            <circle cx="185" cy="132" r="14" fill="var(--tertiary-container)" stroke="var(--on-surface)" stroke-width="2"/>
+            <path d="M171 168 Q185 146 199 168 Z" fill="var(--tertiary)"/>
+            <circle cx="225" cy="136" r="14" fill="var(--tertiary-container)" stroke="var(--on-surface)" stroke-width="2"/>
+            <path d="M211 168 Q225 148 239 168 Z" fill="var(--data-4)"/>
+            <!-- Shared word card -->
+            <rect x="155" y="170" width="60" height="28" rx="6" fill="var(--on-primary)" stroke="var(--primary)" stroke-width="2"/>
+            <text x="185" y="188" text-anchor="middle" font-size="11" font-weight="bold" fill="var(--on-surface)">ngangan</text>
+          </svg>
+          <p class="illus-caption">圖0：南勢阿美語部落小組合作學習意象（原創教學向量圖示）</p>
+        </div>
+      </div>
+
+      <!-- 網站導覽架構 -->
+      <nav aria-label="網站學習單元快速導覽" class="site-nav">
+        <a class="nav-pill" href="#source-audit">資料對照與學習地圖</a>
+        <a class="nav-pill" href="#unit-1">單元一：問候與家人</a>
+        <a class="nav-pill" href="#unit-2">單元二：飲食與健康</a>
+        <a class="nav-pill" href="#unit-3">單元三：天氣與交通</a>
+        <a class="nav-pill" href="#unit-4">單元四：文化與祭典</a>
+        <a class="nav-pill" href="#vocab-explorer">全冊詞彙復習庫</a>
+        <a class="nav-pill" href="#final-mission">最終任務與完成頁</a>
+        <a class="nav-pill" href="#specs-section">教師與系統規格</a>
+      </nav>
+    </header>
+
+    <!-- 即時學習進度條 & 小組角色條 -->
+    <section class="season-strip" aria-label="學習進度與單元節奏">
+      <div style="flex: 1 1 280px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:var(--space-sm);">
+          <strong>目前探險進度：<span id="progress-summary">已完成 0 / 5 項任務（0%）</span></strong>
+          <span class="source-tag tag-suggest">遊戲化設計</span>
+        </div>
+        <div class="progress-wrap" role="progressbar" aria-label="課程完成進度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="main-progress-bar">
+          <div class="progress-fill" id="main-progress-fill"></div>
+        </div>
+        <p style="margin:0; font-size:0.9rem; color:var(--on-surface-variant);">
+          無須輸入姓名、班級或座號！進度自動暫存於學習工作區，可隨時點「再試一次」或「返回複習」。
+        </p>
+      </div>
+      <div class="season-cells" aria-label="單元狀態節點">
+        <a href="#unit-1" class="season-cell is-prep" id="badge-u1">U1 問候</a>
+        <a href="#unit-2" class="season-cell is-prep" id="badge-u2">U2 飲食</a>
+        <a href="#unit-3" class="season-cell is-prep" id="badge-u3">U3 天氣</a>
+        <a href="#unit-4" class="season-cell is-prep" id="badge-u4">U4 文化</a>
+        <a href="#final-mission" class="season-cell is-prep" id="badge-final">總任務</a>
+      </div>
+    </section>
+
+    <main id="main-content" class="page-grid" style="padding:0; max-width:100%;">
+      <!-- 學習目標、操作說明與資料來源嚴格比對 -->
+      <section id="source-audit" class="card">
+        <span class="kicker">課程定位・學習目標・資料對照檢核</span>
+        <h2>開始前必讀：學習目標、操作說明與來源一致性說明</h2>
+
+        <!-- 嚴格資料原則 #3 #4 揭露 -->
+        <div class="callout callout-error">
+          <h3>【來源內容不一致，請教師確認】語別、年級與教材對照說明</h3>
+          <p>
+            本網站嚴格比對所有已選取來源資料，發現課程設定與部分檔案存在以下差異，特此並列呈現供教師確認：
+          </p>
+          <ul>
+            <li>
+              <strong>語別與年級差異：</strong>本次課程設定為「<strong>國小中年級</strong>／<strong>南勢阿美語</strong>／認識各單字詞／160分鐘」，
+              但來源《01_教案.docx》及兩份測驗題庫（《太魯閣語_第一階第4課_20題選擇題庫.csv》、《太魯閣語測驗_30題_含語音編號.csv》）實際內容為「<strong>國小低年級（一、二年級）</strong>／<strong>太魯閣語</strong>」；
+              僅《01_南勢阿美生活會話第一冊conversation_book.pdf》為「<strong>南勢阿美語</strong>」（適用對象標明為「國民中小學及成人初學者」）。
+              <br><strong>處理原則：</strong>本網站依核心任務「認識南勢阿美語單字詞」，所有教學詞彙、對話例句、互動題目與正確答案<strong>完全忠於《01_南勢阿美生活會話第一冊conversation_book.pdf》</strong>，絕不混入太魯閣語詞彙作為南勢阿美語答案；而「四節課共160分鐘」與「四向度評量／自評架構」係參考《01_教案.docx》轉化應用，並標示【教學設計建議】。
+            </li>
+            <li>
+              <strong>簡報與語音檔缺漏【來源資料未提及】：</strong>課程設定提及之「簡報」未出現於本次選取來源資料中；《01_南勢阿美生活會話第一冊conversation_book.pdf》亦未提供南勢阿美語單字「語音音檔」與「發音音標」、未提及「3至4人小組合作分工步驟」。本網站不自行補造語音檔或音標，建議課堂上由族語老師現場帶唸，或使用文字提示輔助認讀。
+            </li>
+            <li>
+              <strong>南勢阿美語手冊內部拼寫差異【來源內容不一致，請教師確認】：</strong>手冊中部分人名與詞彙在對話頁、詞彙頁與會話演練頁出現 <code>v/b</code>、<code>y/u</code> 或 <code>'</code> 撇號細微差異（如：第1課 <code>Vutul</code> 與第29課演練頁 <code>Butul</code>；第1課 <code>kaurunan</code> 與 <code>ka'urunan</code>；第5課標題 <code>Saka pina na milipay</code> 與對話 <code>Sakapina nu pilipayan</code>；第6課 <code>Vahi/yuvin</code> 與演練頁 <code>Bahi/yubin</code>；第22課 <code>vacal</code> 與 <code>bacal</code>；第30課 <code>yancuming/Sakizay</code> 與詞彙頁 <code>yancumin/Sakizaya</code>）。本網站完整保留並並列標記，不擅自改字。
+            </li>
+          </ul>
+        </div>
+
+        <div class="two-col">
+          <div class="card-interactive">
+            <h3>學習目標（對應中年級與核心任務）</h3>
+            <ul>
+              <li><strong>認讀單字：</strong>能辨識《01_南勢阿美生活會話第一冊conversation_book.pdf》四大生活主題（問候與家人、飲食與健康、天氣與交通、文化與祭典）核心南勢阿美語單字詞義。</li>
+              <li><strong>句型應用：</strong>能在情境對話例子中，找出關鍵單字並練習正確拼寫與詞序排列。</li>
+              <li><strong>小組合作：</strong>【教學設計建議】以 3 至 4 人為一組，採「領讀員、操作員、提示小幫手、紀錄員」匿名輪流制合作完成每單元任務，不填寫任何個人資料。</li>
+              <li><strong>文化尊重：</strong>認識南勢阿美語生活中的問候禮儀、飲食文化、豐年祭（<code>kalalikidan</code>）與海祭（<code>laedis</code>）禁忌尊重態度。</li>
+            </ul>
+          </div>
+          <div class="card-interactive">
+            <h3>網站操作說明（手機／平板／電腦適用）</h3>
+            <ol>
+              <li><strong>看詞卡：</strong>每單元先瀏覽詞彙卡片與生活對話，老師帶唸或小組輪流朗讀。</li>
+              <li><strong>做任務：</strong>完成「選擇、配對、排序、輸入」四種互動練習；按鈕均加大至 44×44 像素以上，支援手指點擊與電腦鍵盤 <code>Tab</code>／<code>Enter</code> 操作。</li>
+              <li><strong>看回饋：</strong>系統同時以「✓／✕ 圖示＋明確文字」提示對錯，不只用顏色區分；答錯可點「查看提示」或「再試一次」。</li>
+              <li><strong>查進度與複習：</strong>上方進度條即時記錄完成度，隨時可點「返回複習」回到詞彙表或「全冊詞彙復習庫」。</li>
+            </ol>
+          </div>
+        </div>
+
+        <!-- 學習單元地圖 (160分鐘建議配置) -->
+        <div style="margin-top: var(--space-lg);">
+          <h3>網站導覽架構與 160 分鐘學習單元地圖 <span class="source-tag tag-suggest">教學設計建議（時數節奏參考 01_教案.docx）</span></h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>單元順序</th>
+                  <th>學習主題與對應冊別課數</th>
+                  <th>核心南勢阿美語單字詞範例</th>
+                  <th>建議時數</th>
+                  <th>互動元件類型</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>單元一</strong></td>
+                  <td>問候、自我介紹與家人稱謂<br><span class="vocab-meta">第1、2、9、11課</span></td>
+                  <td><code>ratar</code>, <code>kisu</code>, <code>kaku</code>, <code>ngangan</code>, <code>cavay</code>, <code>vaki</code>, <code>vayi</code>, <code>malekaka</code></td>
+                  <td>第1節（35分鐘）</td>
+                  <td>四選一選擇題 ＋ 小組朗讀檢核</td>
+                </tr>
+                <tr>
+                  <td><strong>單元二</strong></td>
+                  <td>日常需求、飲食與身體健康<br><span class="vocab-meta">第3、9、13、15、17課</span></td>
+                  <td><code>masulep</code>, <code>masu'aw</code>, <code>nanum</code>, <code>hemay</code>, <code>turun</code>, <code>alesu</code>, <code>adada</code>, <code>vaedet</code></td>
+                  <td>第2節（40分鐘）</td>
+                  <td>詞義點擊配對題 ＋ 情境任務</td>
+                </tr>
+                <tr>
+                  <td><strong>單元三</strong></td>
+                  <td>天氣、時間、地點與交通<br><span class="vocab-meta">第4、5、6、14、19課</span></td>
+                  <td><code>cidal</code>, <code>cidalan</code>, <code>lalud</code>, <code>luma'</code>, <code>yuvin</code>, <code>midakaw</code>, <code>karireng</code>, <code>silamalay</code></td>
+                  <td>第3節（40分鐘）</td>
+                  <td>句型詞卡排序題 ＋ 詞序檢核</td>
+                </tr>
+                <tr>
+                  <td><strong>單元四</strong></td>
+                  <td>部落文化、祭典、興趣與民族<br><span class="vocab-meta">第18、20、28、29、30課</span></td>
+                  <td><code>niyaru'</code>, <code>serangawan</code>, <code>kalalikidan</code>, <code>lusid</code>, <code>laedis</code>, <code>midanguy</code>, <code>Pangcah</code></td>
+                  <td>第4節前段（25分鐘）</td>
+                  <td>書寫系統輸入題 ＋ 總複習庫</td>
+                </tr>
+                <tr>
+                  <td><strong>最終任務</strong></td>
+                  <td>南勢阿美語生活字詞總闖關與自評<br><span class="vocab-meta">跨單元整合</span></td>
+                  <td>綜合認讀、句意理解與文化尊重態度檢核</td>
+                  <td>第4節後段（20分鐘）</td>
+                  <td>綜合過關測驗 ＋ 自評表 ＋ 完成證明頁</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= 單元一 ================= -->
+      <section id="unit-1" class="card card-wrapper" aria-labelledby="u1-heading">
+        <span class="kicker">單元一・建議時間 35 分鐘・來源：第1、2、9、11課</span>
+        <h2 id="u1-heading">單元一：問候、自我介紹與家人稱謂</h2>
+
+        <div class="unit-split">
+          <div>
+            <h3>1. 單元解說 <span class="source-tag">來源：01_南勢阿美生活會話第一冊conversation_book.pdf／第1、2、9、11課</span></h3>
+            <p>
+              在部落裡遇見親友或認識新朋友時，南勢阿美語會先問早、問候「你要去哪裡？」，再介紹自己的名字（<code>ngangan</code>）與朋友（<code>cavay</code>）。
+              家庭稱謂也很常出現：長輩是 <code>matu'asay</code>，阿公是 <code>vaki</code>，阿嬤是 <code>vayi</code>，兄弟姐妹是 <code>malekaka</code>。
+            </p>
+            <div class="callout callout-warning">
+              <h4>【來源內容不一致，請教師確認】第1課與第2課拼寫註記</h4>
+              <p style="margin:0;">
+                第1課對話頁寫 <code>kaurunan</code>、詞彙頁寫 <code>ka'urunan</code>（想念）；第1課角色 <code>Vutul</code> 與第29課演練頁 <code>Butul</code> 拼寫不同；第2課對話出現 <code>suwal nu pangcah</code> 與第9課 <code>Pangcah</code> 大小寫差異。
+              </p>
+            </div>
+            <h3>2. 對話例子（節錄自原手冊）</h3>
+            <ul class="dialogue-list">
+              <li class="dialogue-item">
+                <span class="speaker-badge">Panay（第1課・部落 Niyaru'）</span>
+                <p class="amis-line">Vaw! U ratar a talacuwa kisu?</p>
+                <p class="zh-line">早安，你要去哪裡？</p>
+              </li>
+              <li class="dialogue-item">
+                <span class="speaker-badge">Lisin（第2課・部落 Niyaru'）</span>
+                <p class="amis-line">Ci Lisin ku ngangan nu maku, cima kisu?</p>
+                <p class="zh-line">你好，我叫 Lisin，請問你叫什麼名字？</p>
+              </li>
+              <li class="dialogue-item">
+                <span class="speaker-badge">Lahuk（第11課・家裡 Luma'）</span>
+                <p class="amis-line">Tatulu kami a malekaka.</p>
+                <p class="zh-line">我有三個兄弟姐妹。</p>
+              </li>
+            </ul>
+          </div>
+
+          <div>
+            <div class="illus-box">
+              <svg viewBox="0 0 320 200" role="img" aria-labelledby="svg-u1-title svg-u1-desc">
+                <title id="svg-u1-title">單元一插圖：部落早晨問候與家人相聚</title>
+                <desc id="svg-u1-desc">清晨陽光下，晚輩向阿公阿嬤問早並與朋友自我介紹的插圖。</desc>
+                <rect x="0" y="0" width="320" height="200" rx="12" fill="var(--background)"/>
+                <circle cx="55" cy="45" r="22" fill="var(--tertiary-container)"/>
+                <path d="M0 155 Q160 135 320 155 L320 200 L0 200 Z" fill="var(--primary-container)"/>
+                <!-- Elder vaki & vayi -->
+                <circle cx="95" cy="105" r="16" fill="var(--surface-container)" stroke="var(--on-surface)" stroke-width="2"/>
+                <path d="M75 155 Q95 125 115 155 Z" fill="var(--secondary)"/>
+                <circle cx="135" cy="108" r="15" fill="var(--surface-container)" stroke="var(--on-surface)" stroke-width="2"/>
+                <path d="M117 155 Q135 127 153 155 Z" fill="var(--tertiary)"/>
+                <!-- Youth greeting -->
+                <circle cx="220" cy="112" r="15" fill="var(--tertiary-container)" stroke="var(--on-surface)" stroke-width="2"/>
+                <path d="M202 155 Q220 128 238 155 Z" fill="var(--primary)"/>
+                <rect x="172" y="55" width="96" height="34" rx="8" fill="var(--on-primary)" stroke="var(--primary)" stroke-width="2"/>
+                <text x="220" y="76" text-anchor="middle" font-size="12" font-weight="bold" fill="var(--on-primary-container)">Maratar! (早安)</text>
+              </svg>
+              <p class="illus-caption">圖1：單元一情境圖——清晨問候與認識朋友</p>
+            </div>
+
+            <div class="card-interactive" style="margin-top:var(--space-md);">
+              <h3>3. 小組共讀合作任務 <span class="source-tag tag-suggest">教學設計建議</span></h3>
+              <p>請 3–4 人小組依序完成下列步驟後勾選：</p>
+              <label class="check-row">
+                <input type="checkbox" id="u1-coop-1" onchange="toggleGroupTask('u1_coop1', this.checked)">
+                <span>角色A領讀：帶著組員唸出 <code>ngangan</code>、<code>cavay</code>、<code>vaki</code>、<code>vayi</code></span>
+              </label>
+              <label class="check-row" style="margin-top:var(--space-xs);">
+                <input type="checkbox" id="u1-coop-2" onchange="toggleGroupTask('u1_coop2', this.checked)">
+                <span>角色B、C對練：輪流用「<code>Ci ___ ku ngangan nu maku.</code>」介紹自己的組別代號</span>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <!-- 核心單字卡 -->
+        <h3 style="margin-top:var(--space-lg);">本單元核心單字詞（點擊可標記「已熟練」）</h3>
+        <div class="vocab-grid" id="u1-vocab-grid"></div>
+
+        <!-- 互動題 1：四選一選擇題 -->
+        <div class="card-interactive" style="margin-top:var(--space-lg);" id="u1-quiz-box">
+          <span class="kicker">互動元件一：單字詞四選一挑戰（含即時回饋與再試一次）</span>
+          <h3>4. 學生任務一：單元一單字認讀挑戰</h3>
+          <p id="u1-q-counter" style="font-weight:700; color:var(--primary);">第 1 題／共 3 題</p>
+          <p id="u1-q-text" style="font-size:1.125rem; font-weight:700;"></p>
+          <div id="u1-q-options" style="display:grid; gap:var(--space-sm);"></div>
+          <div class="btn-row">
+            <button type="button" class="btn btn-accent" onclick="showU1Hint()">查看提示</button>
+            <button type="button" class="btn btn-secondary" onclick="nextU1Question()" id="u1-next-btn">下一題</button>
+            <button type="button" class="btn btn-secondary" onclick="resetU1Quiz()">再試一次</button>
+            <a href="#u1-vocab-grid" class="btn btn-secondary">返回複習單字</a>
+          </div>
+          <div id="u1-feedback" class="feedback-box" role="status" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <!-- ================= 單元二 ================= -->
+      <section id="unit-2" class="card card-wrapper" aria-labelledby="u2-heading">
+        <span class="kicker">單元二・建議時間 40 分鐘・來源：第3、9、13、15、17課</span>
+        <h2 id="u2-heading">單元二：日常需求、飲食菜餚與身體健康</h2>
+
+        <div class="unit-split">
+          <div>
+            <h3>1. 單元解說 <span class="source-tag">來源：01_南勢阿美生活會話第一冊conversation_book.pdf／第3、9、13、15、17課</span></h3>
+            <p>
+              走路累了、肚子餓（<code>masulep</code>）或口渴（<code>masu'aw</code>）時，如何表達需要水（<code>nanum</code>）與飯（<code>hemay</code>）？
+              在餐廳（<code>Kakaenan</code>）裡，南勢阿美語手冊還介紹了許多部落特色美味，例如麻糬（<code>turun</code>）、地瓜葉（<code>kawpir</code>）、南瓜心（<code>papak</code>）、藤心（<code>dungec</code>）與糯米飯（<code>hakhak</code>）。
+              當家人身體不適生病（<code>adada</code>）時，也會關心是否發燒（<code>vaedet</code>）或咳嗽（<code>mauh^uh</code>）。
+            </p>
+            <h3>2. 對話例子（節錄自原手冊）</h3>
+            <ul class="dialogue-list">
+              <li class="dialogue-item">
+                <span class="speaker-badge">Emuy（第3課・路上 lalan）</span>
+                <p class="amis-line">Masulep kaku, ira haw ku kakaenen?</p>
+                <p class="zh-line">我好餓，有東西可以吃嗎？</p>
+              </li>
+              <li class="dialogue-item">
+                <span class="speaker-badge">Kamaya（第13課・餐廳 Kakaenan）</span>
+                <p class="amis-line">U kawpir atu papak pataynien isaw.</p>
+                <p class="zh-line">地瓜葉跟南瓜心也各來一盤。</p>
+              </li>
+              <li class="dialogue-item">
+                <span class="speaker-badge">Pitu'（第15課・醫院 I isin）</span>
+                <p class="amis-line">Hina adada kaku, vaedet, adada ku tangal, singuset atu mauh^uh.</p>
+                <p class="zh-line">我最近也感冒了。有點發燒，不僅頭疼、喉嚨痛，還會流鼻水、咳嗽。</p>
+              </li>
+            </ul>
+          </div>
+
+          <div>
+            <div class="illus-box">
+              <svg viewBox="0 0 320 200" role="img" aria-labelledby="svg-u2-title svg-u2-desc">
+                <title id="svg-u2-title">單元二插圖：部落餐桌分享特色飲食</title>
+                <desc id="svg-u2-desc">餐桌上擺著熱騰騰的白飯、地瓜葉、麻糬與清水的南勢阿美語飲食插圖。</desc>
+                <rect x="0" y="0" width="320" height="200" rx="12" fill="var(--background)"/>
+                <rect x="35" y="120" width="250" height="58" rx="10" fill="var(--surface-container)" stroke="var(--on-surface)" stroke-width="2"/>
+                <!-- Bowl of rice hemay -->
+                <path d="M62 115 Q92 145 122 115 Z" fill="var(--on-primary)" stroke="var(--on-surface)" stroke-width="2"/>
+                <path d="M68 115 Q92 92 116 115 Z" fill="var(--surface-container-low)" stroke="var(--on-surface)" stroke-width="1.5"/>
+                <text x="92" y="152" text-anchor="middle" font-size="11" font-weight="bold" fill="var(--on-surface)">hemay (飯)</text>
+                <!-- Plate of kawpir -->
+                <ellipse cx="170" cy="116" rx="34" ry="12" fill="var(--on-primary)" stroke="var(--on-surface)" stroke-width="2"/>
+                <circle cx="160" cy="112" r="7" fill="var(--primary)"/>
+                <circle cx="175" cy="110" r="8" fill="var(--primary)"/>
+                <circle cx="182" cy="115" r="6" fill="var(--leaf-mid)"/>
+                <text x="170" y="152" text-anchor="middle" font-size="11" font-weight="bold" fill="var(--on-surface)">kawpir (地瓜葉)</text>
+                <!-- Cup of nanum -->
+                <rect x="232" y="88" width="26" height="34" rx="4" fill="var(--primary-container)" stroke="var(--on-surface)" stroke-width="2"/>
+                <text x="245" y="152" text-anchor="middle" font-size="11" font-weight="bold" fill="var(--on-surface)">nanum (水)</text>
+                <!-- Turun mochi badge -->
+                <rect x="95" y="25" width="130" height="34" rx="8" fill="var(--tertiary-container)" stroke="var(--tertiary)" stroke-width="2"/>
+                <text x="160" y="46" text-anchor="middle" font-size="12" font-weight="bold" fill="var(--on-tertiary-container)">alesu ku turun! (麻糬好吃)</text>
+              </svg>
+              <p class="illus-caption">圖2：單元二情境圖——餐桌上的南勢阿美語食物詞彙</p>
+            </div>
+          </div>
+        </div>
+
+        <h3 style="margin-top:var(--space-lg);">本單元核心單字詞</h3>
+        <div class="vocab-grid" id="u2-vocab-grid"></div>
+
+        <!-- 互動題 2：詞義點擊配對題 -->
+        <div class="card-interactive" style="margin-top:var(--space-lg);" id="u2-match-box">
+          <span class="kicker">互動元件二：詞彙配對挑戰（左點族語、右點中文）</span>
+          <h3>3. 學生任務二：南勢阿美語美食與健康配對盤</h3>
+          <p>請先點選左邊一個南勢阿美語單字，再點選右邊對應的繁體中文意思（全部 6 組配對成功即過關）。</p>
+          <div class="match-grid">
+            <div class="match-col" id="u2-match-left" role="group" aria-label="南勢阿美語單字欄"></div>
+            <div class="match-col" id="u2-match-right" role="group" aria-label="繁體中文詞義欄"></div>
+          </div>
+          <div class="btn-row">
+            <button type="button" class="btn btn-accent" onclick="showU2Hint()">查看配對提示</button>
+            <button type="button" class="btn btn-secondary" onclick="resetU2Match()">再試一次（重新洗牌）</button>
+            <a href="#u2-vocab-grid" class="btn btn-secondary">返回複習單字</a>
+          </div>
+          <div id="u2-feedback" class="feedback-box" role="status" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <!-- ================= 單元三 ================= -->
+      <section id="unit-3" class="card card-wrapper" aria-labelledby="u3-heading">
+        <span class="kicker">單元三・建議時間 40 分鐘・來源：第4、5、6、14、19課</span>
+        <h2 id="u3-heading">單元三：天氣、季節、地點與交通方式</h2>
+
+        <div class="unit-split">
+          <div>
+            <h3>1. 單元解說 <span class="source-tag">來源：01_南勢阿美生活會話第一冊conversation_book.pdf／第4、5、6、14、19課</span></h3>
+            <p>
+              出門前常會問：「今天天氣怎麼樣？」晴天是 <code>cidalan</code>，颱風天是 <code>valiyusan</code>，夏天是 <code>lalud</code>，秋天是 <code>sariwsiwan</code>，冬天是 <code>kasienawan</code>。
+              問路時常見地點有家（<code>luma'</code>）、郵局（<code>yuvin</code>）、公園（<code>hahululan</code>）和圖書館（<code>cacaliwan tu cudad</code>）。
+              出門搭乘（<code>midakaw</code>）交通工具有車子（<code>karireng</code>）、火車（<code>silamalay</code>）與搭客運（<code>makavasu</code>）。
+            </p>
+            <h3>2. 對話例子（節錄自原手冊）</h3>
+            <ul class="dialogue-list">
+              <li class="dialogue-item">
+                <span class="speaker-badge">Mayaw & Kulas（第4課・家裡 Luma'）</span>
+                <p class="amis-line">Mamaan ku remiad anini? — Cidalan.</p>
+                <p class="zh-line">今天天氣怎麼樣？— 很好，是晴天。</p>
+              </li>
+              <li class="dialogue-item">
+                <span class="speaker-badge">Vahi & Kaying（第6課・路口 lalan）</span>
+                <p class="amis-line">Ira haw ku yuvin i ngata?</p>
+                <p class="zh-line">請問這附近有沒有郵局？</p>
+              </li>
+              <li class="dialogue-item">
+                <span class="speaker-badge">Cuna（第14課・路上 lalan）</span>
+                <p class="amis-line">Caay, makavasu kaku.</p>
+                <p class="zh-line">不是，我搭公車來的。（詞彙頁載 makavasu：搭客運）</p>
+              </li>
+            </ul>
+          </div>
+
+          <div>
+            <div class="illus-box">
+              <svg viewBox="0 0 320 200" role="img" aria-labelledby="svg-u3-title svg-u3-desc">
+                <title id="svg-u3-title">單元三插圖：晴朗夏日搭火車與問路風景</title>
+                <desc id="svg-u3-desc">太陽高照的晴天，火車沿著河川經過郵局與公園的風景插圖。</desc>
+                <rect x="0" y="0" width="320" height="200" rx="12" fill="var(--background)"/>
+                <circle cx="265" cy="46" r="22" fill="var(--tertiary-container)" stroke="var(--tertiary)" stroke-width="2"/>
+                <text x="265" y="50" text-anchor="middle" font-size="10" font-weight="bold" fill="var(--on-tertiary-container)">cidal</text>
+                <path d="M0 155 L320 155 L320 200 L0 200 Z" fill="var(--primary-container)"/>
+                <!-- Train silamalay -->
+                <rect x="36" y="102" width="136" height="44" rx="8" fill="var(--primary)" stroke="var(--on-surface)" stroke-width="2"/>
+                <rect x="48" y="112" width="24" height="16" rx="3" fill="var(--background)"/>
+                <rect x="82" y="112" width="24" height="16" rx="3" fill="var(--background)"/>
+                <rect x="116" y="112" width="24" height="16" rx="3" fill="var(--background)"/>
+                <circle cx="62" cy="150" r="8" fill="var(--on-surface)"/>
+                <circle cx="146" cy="150" r="8" fill="var(--on-surface)"/>
+                <text x="104" y="92" text-anchor="middle" font-size="11" font-weight="bold" fill="var(--on-primary-container)">silamalay (火車)</text>
+                <!-- Post office / park sign -->
+                <rect x="206" y="96" width="84" height="56" rx="6" fill="var(--surface-container-low)" stroke="var(--on-surface)" stroke-width="2"/>
+                <text x="248" y="120" text-anchor="middle" font-size="11" font-weight="bold" fill="var(--on-surface)">yuvin (郵局)</text>
+                <text x="248" y="138" text-anchor="middle" font-size="10" fill="var(--on-surface-variant)">i ngata (附近)</text>
+              </svg>
+              <p class="illus-caption">圖3：單元三情境圖——天氣、地點與交通工具</p>
+            </div>
+          </div>
+        </div>
+
+        <h3 style="margin-top:var(--space-lg);">本單元核心單字詞</h3>
+        <div class="vocab-grid" id="u3-vocab-grid"></div>
+
+        <!-- 互動題 3：詞卡排序題 -->
+        <div class="card-interactive" style="margin-top:var(--space-lg);" id="u3-order-box">
+          <span class="kicker">互動元件三：句型詞卡排序挑戰</span>
+          <h3>4. 學生任務三：組出正確的南勢阿美語句子</h3>
+          <p id="u3-order-prompt" style="font-weight:700;"></p>
+          <div class="order-tray" id="u3-order-tray" aria-label="已排列的詞卡區">
+            <span style="color:var(--on-surface-variant);">請點擊下方詞卡，依正確順序排進這裡……</span>
+          </div>
+          <div class="token-pool" id="u3-token-pool" aria-label="可選詞卡區"></div>
+          <div class="btn-row">
+            <button type="button" class="btn btn-primary" onclick="checkU3Order()">核對順序</button>
+            <button type="button" class="btn btn-accent" onclick="showU3Hint()">查看提示</button>
+            <button type="button" class="btn btn-secondary" onclick="resetU3Current()">清空重排</button>
+            <button type="button" class="btn btn-secondary" onclick="nextU3Order()">切換下一句（共2題）</button>
+            <a href="#u3-vocab-grid" class="btn btn-secondary">返回複習單字</a>
+          </div>
+          <div id="u3-feedback" class="feedback-box" role="status" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <!-- ================= 單元四 ================= -->
+      <section id="unit-4" class="card card-wrapper" aria-labelledby="u4-heading">
+        <span class="kicker">單元四・建議時間 25 分鐘・來源：第18、20、28、29、30課</span>
+        <h2 id="u4-heading">單元四：部落文化、傳統祭典、興趣與民族認識</h2>
+
+        <div class="unit-split">
+          <div>
+            <h3>1. 單元解說 <span class="source-tag">來源：01_南勢阿美生活會話第一冊conversation_book.pdf／第18、20、28、29、30課</span></h3>
+            <p>
+              阿美族（<code>Pangcah</code>）重視部落（<code>niyaru'</code>）與傳統文化（<code>serangawan</code>）。
+              在豐年祭（<code>kalalikidan</code>）時，族人會穿上綴有鈴鐺（<code>serisering</code>）的漂亮傳統服（<code>lusid</code>），牽手唱歌（<code>remadiw</code>）與跳傳統舞（<code>nikalalikid</code>）。
+              在海祭（<code>laedis</code>）時，則必須尊重並遵守祭典禁忌（<code>paysin</code>）。課本第30課也認識了臺灣原住民族（<code>yancumin</code>）各族的名稱。
+            </p>
+            <div class="callout callout-warning">
+              <h4>【來源內容不一致，請教師確認】第30課原住民族數目與拼寫說明</h4>
+              <p style="margin:0;">
+                《01_南勢阿美生活會話第一冊conversation_book.pdf》第30課對話記載「<code>Savaw tu sepat a maemin anini.</code>（現在共有十四族）」，並於對話頁出現 <code>yancuming</code>、<code>Sakizay</code>、<code>Tekdaya</code>、<code>Tesaw</code>，與同課詞彙頁 <code>yancumin</code>、<code>Sakizaya</code>、<code>Thao</code> 拼寫不同（且為教材編寫當時之族別數目），請教師依課堂教學補充說明。
+              </p>
+            </div>
+            <h3>2. 對話例子（節錄自原手冊）</h3>
+            <ul class="dialogue-list">
+              <li class="dialogue-item">
+                <span class="speaker-badge">Puyar（第28課・聚會所 Taluan）</span>
+                <p class="amis-line">Vangcal ku lusid nu misu serisering saan.</p>
+                <p class="zh-line">你今天穿得好漂亮，衣服上有好多鈴鐺。</p>
+              </li>
+              <li class="dialogue-item">
+                <span class="speaker-badge">Kuniyu'（第29課・海邊 I liyal）</span>
+                <p class="amis-line">Anu mavana' tu ngudu atu lisin nu niyam dengay tu a mikihatiya.</p>
+                <p class="zh-line">只要抱著尊重的態度（並）遵守我們的禁忌，很歡迎你來參加。</p>
+              </li>
+            </ul>
+          </div>
+
+          <div>
+            <div class="illus-box">
+              <svg viewBox="0 0 320 200" role="img" aria-labelledby="svg-u4-title svg-u4-desc">
+                <title id="svg-u4-title">單元四插圖：部落豐年祭穿著傳統服飾牽手共舞</title>
+                <desc id="svg-u4-desc">族人穿著紅綠配色與鈴鐺裝飾的傳統服飾，在部落聚會所前牽手跳豐年舞的向量插圖。</desc>
+                <rect x="0" y="0" width="320" height="200" rx="12" fill="var(--background)"/>
+                <path d="M0 155 Q160 138 320 155 L320 200 L0 200 Z" fill="var(--primary-container)"/>
+                <!-- Three dancers holding hands -->
+                <line x1="85" y1="126" x2="235" y2="126" stroke="var(--on-surface)" stroke-width="3"/>
+                <circle cx="85" cy="96" r="14" fill="var(--tertiary-container)" stroke="var(--on-surface)" stroke-width="2"/>
+                <path d="M68 152 L85 112 L102 152 Z" fill="var(--error)"/>
+                <circle cx="160" cy="94" r="14" fill="var(--tertiary-container)" stroke="var(--on-surface)" stroke-width="2"/>
+                <path d="M142 152 L160 110 L178 152 Z" fill="var(--primary)"/>
+                <circle cx="235" cy="96" r="14" fill="var(--tertiary-container)" stroke="var(--on-surface)" stroke-width="2"/>
+                <path d="M218 152 L235 112 L252 152 Z" fill="var(--tertiary)"/>
+                <!-- Bells (serisering) -->
+                <circle cx="85" cy="142" r="3" fill="var(--tertiary-container)"/>
+                <circle cx="160" cy="142" r="3" fill="var(--tertiary-container)"/>
+                <circle cx="235" cy="142" r="3" fill="var(--tertiary-container)"/>
+                <rect x="75" y="24" width="170" height="34" rx="8" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="2"/>
+                <text x="160" y="45" text-anchor="middle" font-size="12" font-weight="bold" fill="var(--on-primary-container)">kalalikidan (豐年祭)</text>
+              </svg>
+              <p class="illus-caption">圖4：單元四情境圖——傳統服飾與豐年祭共舞</p>
+            </div>
+          </div>
+        </div>
+
+        <h3 style="margin-top:var(--space-lg);">本單元核心單字詞</h3>
+        <div class="vocab-grid" id="u4-vocab-grid"></div>
+
+        <!-- 互動題 4：書寫系統拼寫輸入題 -->
+        <div class="card-interactive" style="margin-top:var(--space-lg);" id="u4-input-box">
+          <span class="kicker">互動元件四：原住民族語書寫系統拼寫輸入挑戰</span>
+          <h3>3. 學生任務四：看中文意思輸入南勢阿美語單字</h3>
+          <p id="u4-input-prompt" style="font-weight:700; font-size:1.125rem;"></p>
+          <div class="field-group">
+            <label class="field-label" for="u4-spell-input">請輸入南勢阿美語拼寫（若含喉塞音請加上單引號 <code>'</code>）：</label>
+            <input type="text" id="u4-spell-input" class="text-input" autocomplete="off" spellcheck="false">
+          </div>
+          <div class="btn-row">
+            <button type="button" class="btn btn-primary" onclick="checkU4Spelling()">核對拼寫</button>
+            <button type="button" class="btn btn-accent" onclick="showU4Hint()">查看字首與字數提示</button>
+            <button type="button" class="btn btn-secondary" onclick="nextU4Spelling()">換下一題（共3題）</button>
+            <button type="button" class="btn btn-secondary" onclick="resetU4Input()">再試一次</button>
+            <a href="#u4-vocab-grid" class="btn btn-secondary">返回複習單字</a>
+          </div>
+          <div id="u4-feedback" class="feedback-box" role="status" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <!-- ================= 全冊詞彙復習庫 ================= -->
+      <section id="vocab-explorer" class="card" aria-labelledby="explorer-heading">
+        <span class="kicker">隨時返回複習・來源：01_南勢阿美生活會話第一冊conversation_book.pdf</span>
+        <h2 id="explorer-heading">全冊重點單字詞檢索與複習庫</h2>
+        <p>在進行小組任務或最後闖關前，隨時可以回到這裡依主題篩選或搜尋單字詞，並可點選「加入複習紀錄」。</p>
+        <div class="asym-col">
+          <div class="field-group" style="margin-top:0;">
+            <label class="field-label" for="vocab-search-input">搜尋南勢阿美語或中文詞義：</label>
+            <input type="text" id="vocab-search-input" class="text-input" oninput="filterVocabBank()" autocomplete="off">
+          </div>
+          <div class="field-group" style="margin-top:0;">
+            <label class="field-label" for="vocab-unit-filter">依單元主題篩選：</label>
+            <select id="vocab-unit-filter" class="text-input" onchange="filterVocabBank()">
+              <option value="all">全部核心詞彙</option>
+              <option value="1">單元一：問候與家人</option>
+              <option value="2">單元二：飲食與健康</option>
+              <option value="3">單元三：天氣與交通</option>
+              <option value="4">單元四：文化與祭典</option>
+            </select>
+          </div>
+        </div>
+        <div id="explorer-count" style="margin: var(--space-md) 0; font-weight:700; color:var(--primary);"></div>
+        <div class="vocab-grid" id="explorer-results"></div>
+      </section>
+
+      <!-- ================= 最終學習任務、操作紀錄、學生自評、完成頁 ================= -->
+      <section id="final-mission" class="card is-leaf-highlight" aria-labelledby="final-heading">
+        <span class="kicker">最終學習成果・小組合作闖關・完成頁</span>
+        <h2 id="final-heading">最終學習任務：部落小導覽員總闖關與自評表</h2>
+        <p>
+          恭喜完成四個單元的探險！請 3 至 4 人小組一起完成最後的「跨單元綜合挑戰」與「自我檢核表」，即可領取「單字詞學習任務完成證明卡」。
+        </p>
+
+        <div class="two-col">
+          <!-- 綜合闖關 2 題 -->
+          <div class="card-interactive" style="color:var(--on-surface);">
+            <h3>一、跨單元綜合聽辨／認讀挑戰（2題）</h3>
+            <p id="final-q-text" style="font-weight:700;"></p>
+            <div id="final-q-options" style="display:grid; gap:var(--space-sm);"></div>
+            <div class="btn-row">
+              <button type="button" class="btn btn-secondary" onclick="nextFinalQuestion()">切換下一題</button>
+              <button type="button" class="btn btn-secondary" onclick="resetFinalQuiz()">再試一次</button>
+            </div>
+            <div id="final-feedback" class="feedback-box" role="status" aria-live="polite"></div>
+          </div>
+
+          <!-- 學生自評表 (改寫自 01_教案.docx 附錄一，無個資) -->
+          <div class="card-interactive" style="color:var(--on-surface);">
+            <h3>二、學生學習自評表 <span class="source-tag tag-suggest">參考 01_教案.docx 附錄一</span></h3>
+            <p>請小組討論後，依真實學習狀況點選每題自評（不填寫姓名或座號）：</p>
+            <div style="display:grid; gap:var(--space-sm);">
+              <div>
+                <p style="font-weight:700; margin-bottom:var(--space-xs);">1. 我能認讀「問候與家人」單字（如 <code>ngangan</code>、<code>vaki</code>、<code>vayi</code>）：</p>
+                <div style="display:flex; gap:var(--space-sm); flex-wrap:wrap;">
+                  <label class="check-row"><input type="radio" name="self1" value="yes" onchange="saveSelfAssess('self1','yes')"><span>我會了（準備好小導覽）</span></label>
+                  <label class="check-row"><input type="radio" name="self1" value="practice" onchange="saveSelfAssess('self1','practice')"><span>再練一下</span></label>
+                </div>
+              </div>
+              <div>
+                <p style="font-weight:700; margin-bottom:var(--space-xs);">2. 我能分辨飲食、天氣、交通與祭典詞彙（如 <code>hemay</code>、<code>cidalan</code>、<code>kalalikidan</code>）：</p>
+                <div style="display:flex; gap:var(--space-sm); flex-wrap:wrap;">
+                  <label class="check-row"><input type="radio" name="self2" value="yes" onchange="saveSelfAssess('self2','yes')"><span>我會了（準備好小導覽）</span></label>
+                  <label class="check-row"><input type="radio" name="self2" value="practice" onchange="saveSelfAssess('self2','practice')"><span>再練一下</span></label>
+                </div>
+              </div>
+              <div>
+                <p style="font-weight:700; margin-bottom:var(--space-xs);">3. 在 3–4 人小組合作時，我能專心傾聽並用禮貌的態度交流：</p>
+                <div style="display:flex; gap:var(--space-sm); flex-wrap:wrap;">
+                  <label class="check-row"><input type="radio" name="self3" value="yes" onchange="saveSelfAssess('self3','yes')"><span>我做到了</span></label>
+                  <label class="check-row"><input type="radio" name="self3" value="practice" onchange="saveSelfAssess('self3','practice')"><span>再努力一下</span></label>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 完成頁證明卡 & 操作紀錄 -->
+        <div class="two-col" style="margin-top:var(--space-lg);">
+          <div class="card-interactive" style="color:var(--on-surface);" id="completion-card">
+            <h3>三、完成頁：單字詞學習任務達成狀態</h3>
+            <div id="completion-status-banner" class="callout">
+              尚未完成全部 5 項關卡（目前已過關 <strong id="done-count-text">0</strong> / 5 項）。請完成單元一至單元四互動任務與總闖關，即可解鎖完成徽章！
+            </div>
+            <div class="illus-box" id="completion-badge-box">
+              <svg viewBox="0 0 280 140" role="img" aria-labelledby="svg-badge-title svg-badge-desc">
+                <title id="svg-badge-title">南勢阿美語單字詞完成徽章</title>
+                <desc id="svg-badge-desc">象徵完成南勢阿美語生活會話與單字詞任務的葉冠徽章插圖。</desc>
+                <rect x="0" y="0" width="280" height="140" rx="12" fill="var(--background)"/>
+                <circle cx="140" cy="65" r="44" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="3"/>
+                <path d="M122 65 L135 78 L160 50" fill="none" stroke="var(--primary)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+                <text x="140" y="128" text-anchor="middle" font-size="13" font-weight="bold" fill="var(--on-primary-container)" id="badge-svg-label">探險進行中・繼續加油</text>
+              </svg>
+            </div>
+            <div class="btn-row">
+              <button type="button" class="btn btn-primary" onclick="exportLearningSummary()">匯出小組學習成果紀錄（純文字・無個資）</button>
+              <button type="button" class="btn btn-secondary" onclick="resetAllProgress(this)">重設全部學習進度</button>
+            </div>
+            <p id="export-msg" style="margin-top:var(--space-sm); margin-bottom:0; font-size:0.9rem;" role="status" aria-live="polite"></p>
+          </div>
+
+          <div class="card-interactive" style="color:var(--on-surface);">
+            <h3>四、即時學習操作紀錄（無個資）</h3>
+            <p style="font-size:0.9rem; color:var(--on-surface-variant);">記錄小組每一次完成詞卡、答題與重新嘗試的步驟歷程：</p>
+            <ul class="log-list" id="op-log-list" aria-live="polite">
+              <li class="log-item">尚無操作紀錄，請開始進行單元一互動任務。</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= 教師觀察證據、互動規格、插圖提示詞、驗收總表 ================= -->
+      <section id="specs-section" class="card" aria-labelledby="specs-heading">
+        <span class="kicker">教學評量・互動規格・插圖提示詞・驗收總表</span>
+        <h2 id="specs-heading">教師觀察證據、互動規格與插圖設計表</h2>
+
+        <!-- 6. 教師可觀察的學習證據 -->
+        <h3>一、教師可觀察的學習證據（評量規準表） <span class="source-tag">參考：01_教案.docx／肆、評量規準表</span> <span class="source-tag tag-suggest">轉化南勢阿美語教學設計建議</span></h3>
+        <div class="table-wrap" style="margin-bottom:var(--space-xl);">
+          <table>
+            <thead>
+              <tr>
+                <th>評量向度</th>
+                <th>表現優異（3顆星）</th>
+                <th>穩步進步（2顆星）</th>
+                <th>再加把勁（1顆星）</th>
+                <th>課堂可觀察證據</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>單字詞辨識</strong><br>（聽力與詞義）</td>
+                <td>能不看提示辨識四單元核心單字詞義並正確完成配對與選擇。</td>
+                <td>偶爾需看「查看提示」或組員提醒，能完成多數詞彙題目。</td>
+                <td>尚無法區分核心詞彙意思，需師生共讀詞卡重複示範。</td>
+                <td>網頁操作紀錄之一次通過率、配對完成數、現場聽唸指認反應。</td>
+              </tr>
+              <tr>
+                <td><strong>書寫系統認讀與拼寫</strong></td>
+                <td>能依原住民族語言書寫系統正確輸入 <code>ngangan</code>、<code>luma'</code>、<code>niyaru'</code>（含撇號 <code>'</code>）。</td>
+                <td>在字首提示或查看複習庫後，能完成正確拼寫輸入。</td>
+                <td>對羅馬拼音與喉塞音符號尚不熟悉，需搭配詞卡辨識。</td>
+                <td>單元四拼寫輸入題結果、單元三詞卡排序順序正確性。</td>
+              </tr>
+              <tr>
+                <td><strong>口語對話與小組合作</strong></td>
+                <td>能於 3–4 人小組中主動領讀句子，語調自然且輪流清楚。</td>
+                <td>在組員協助下能跟讀完整句子，偶有停頓。</td>
+                <td>僅能跟唸單詞，尚未能流暢參與小組對練。</td>
+                <td>教師巡視觀察小組輪流朗讀狀況及「小組共讀任務」勾選紀錄。</td>
+              </tr>
+              <tr>
+                <td><strong>文化理解與態度</strong></td>
+                <td>能說出豐年祭（<code>kalalikidan</code>）與海祭禁忌尊重（<code>paysin</code>）之意涵，尊重不同族群。</td>
+                <td>知道阿美族（<code>Pangcah</code>）有豐年祭與傳統服飾，能配合小組討論。</td>
+                <td>對部落祭典與禮儀尚無概念，需引導傾聽。</td>
+                <td>最終任務回答表現、自評表態度勾選與課堂分享內容。</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- 4. 互動元件規格 -->
+        <h3>二、互動元件規格總覽 <span class="source-tag tag-suggest">教學設計建議</span></h3>
+        <div class="table-wrap" style="margin-bottom:var(--space-xl);">
+          <table>
+            <thead>
+              <tr>
+                <th>元件名稱</th>
+                <th>互動型態</th>
+                <th>無障礙與操作規格</th>
+                <th>回饋與容錯機制</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>單元一選擇題</td>
+                <td>四選一單選</td>
+                <td>按鈕最小 48px 高、鍵盤 Tab/Enter 操作</td>
+                <td>「✓ 正確 / ✕ 再試一次」雙重標示＋解析＋「查看提示」</td>
+              </tr>
+              <tr>
+                <td>單元二配對盤</td>
+                <td>雙欄點擊配對</td>
+                <td>左詞右義獨立按鈕群、選取框線加粗</td>
+                <td>配對正確鎖定並顯示 ✓；錯誤提示後自動取消選取可重試</td>
+              </tr>
+              <tr>
+                <td>單元三排序盤</td>
+                <td>點擊詞卡排序</td>
+                <td>已選詞卡可點擊退回、支持清空重排</td>
+                <td>核對完整詞序，錯誤時說明首字線索並允許「清空重排」</td>
+              </tr>
+              <tr>
+                <td>單元四拼寫輸入</td>
+                <td>文字輸入核對</td>
+                <td>可見 <code>&lt;label&gt;</code>、關閉瀏覽器自動拼字干擾</td>
+                <td>自動去除前後空白與大小寫容錯，並提醒喉塞音 <code>'</code> 用法</td>
+              </tr>
+              <tr>
+                <td>進度與操作紀錄</td>
+                <td>狀態持久化與匯出</td>
+                <td><code>role="progressbar"</code>、<code>aria-live="polite"</code></td>
+                <td>透過 <code>notebookAppApi</code> 儲存進度，支援純文字無個資匯出</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- 7. 插圖需求表與繪圖模型提示詞 -->
+        <h3>三、插圖需求表與每張插圖之繪圖模型提示詞 <span class="source-tag tag-suggest">教學設計建議（呼應手冊「學習圖片」設計）</span></h3>
+        <div class="table-wrap" style="margin-bottom:var(--space-xl);">
+          <table>
+            <thead>
+              <tr>
+                <th>編號／位置</th>
+                <th>繁體中文替代文字（alt）</th>
+                <th>繪圖模型提示詞（中文與英文 Prompt）</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>圖0</strong><br>首頁主視覺</td>
+                <td>四位國小中年級學生圍坐在部落大樹與木屋旁，拿著南勢阿美語詞卡一起討論學習的溫暖向量插圖。</td>
+                <td>Warm flat editorial vector illustration for Taiwanese elementary students, four children sitting together under a large green tree beside a traditional wooden house, holding vocabulary flashcards reading "ngangan", warm cream and canopy green palette, friendly storybook style, clean shapes, no text clutter.</td>
+              </tr>
+              <tr>
+                <td><strong>圖1</strong><br>單元一情境</td>
+                <td>清晨陽光下，晚輩向阿公阿嬤問早並與朋友自我介紹的插圖。</td>
+                <td>Warm flat vector illustration, morning sunlight in an Amis village, an elementary student smiling and greeting grandparents (vaki and vayi) respectfully, speech bubble saying "Maratar", earthy cream, forest green, harvest ochre palette, clean storybook style.</td>
+              </tr>
+              <tr>
+                <td><strong>圖2</strong><br>單元二情境</td>
+                <td>餐桌上擺著熱騰騰的白飯、地瓜葉、麻糬與清水的南勢阿美語飲食插圖。</td>
+                <td>Cozy flat vector illustration of a wooden dining table with a bowl of white rice, cooked sweet potato leaves, mochi (turun), and a glass of water, warm afternoon lighting, natural earth tones, child-friendly educational textbook art.</td>
+              </tr>
+              <tr>
+                <td><strong>圖3</strong><br>單元三情境</td>
+                <td>太陽高照的晴天，火車沿著河川經過郵局與公園的風景插圖。</td>
+                <td>Clean flat vector landscape illustration of a sunny day in Hualien, a green train passing along a river near a small local post office and green park, clear sky, warm cream and forest green tones, elementary textbook illustration.</td>
+              </tr>
+              <tr>
+                <td><strong>圖4</strong><br>單元四情境</td>
+                <td>族人穿著紅綠配色與鈴鐺裝飾的傳統服飾，在部落聚會所前牽手跳豐年舞的向量插圖。</td>
+                <td>Respectful and joyful flat vector illustration of Amis people wearing traditional red, green, and ochre attire with small silver bells, holding hands in a circle dance at a village gathering ground, warm natural palette, clean editorial style.</td>
+              </tr>
+              <tr>
+                <td><strong>圖5</strong><br>完成頁徽章</td>
+                <td>象徵完成南勢阿美語生活會話與單字詞任務的葉冠徽章插圖。</td>
+                <td>Minimalist flat vector award badge icon featuring a green botanical leaf wreath surrounding a bold checkmark, warm cream background, forest green and harvest ochre accents, clean educational achievement seal.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- 8. 最後總表：頁面／功能／學生操作／回饋／資料來源／驗收方式 -->
+        <h3>四、網站功能與教學驗收對照總表</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>頁面／區塊</th>
+                <th>功能說明</th>
+                <th>學生操作</th>
+                <th>系統／教師回饋</th>
+                <th>資料來源標示</th>
+                <th>驗收方式</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>首頁導語與導覽列</td>
+                <td>呈現課程目標、操作說明、來源不一致提醒與單元地圖。</td>
+                <td>點擊跳轉連結或快速瀏覽學習地圖與注意事項。</td>
+                <td>即時顯示目前探險進度條與各單元狀態燈號。</td>
+                <td>01_南勢阿美生活會話第一冊conversation_book.pdf；01_教案.docx（對照說明）；【教學設計建議】</td>
+                <td>檢核按鈕觸控大小≥44px、手機/平板無水平捲軸、來源差異清楚並列。</td>
+              </tr>
+              <tr>
+                <td>單元一：問候與家人</td>
+                <td>展示問候與親屬詞彙、對話例句、小組共讀勾選與四選一測驗。</td>
+                <td>熟練標記單字卡、勾選小組合作任務、作答選擇題或點擊提示／再試一次。</td>
+                <td>顯示 ✓/✕ 圖示與文字解析；答對後單元一進度點亮綠色並記錄日誌。</td>
+                <td>01_南勢阿美生活會話第一冊conversation_book.pdf（第1、2、9、11課）；小組流程為【教學設計建議】</td>
+                <td>3題皆可切換並完整顯示回饋，答對正確更新進度條至對應比例。</td>
+              </tr>
+              <tr>
+                <td>單元二：飲食與健康</td>
+                <td>展示飲食與健康詞彙、對話例句與 6 組詞義配對互動盤。</td>
+                <td>點擊左欄族語與右欄中文進行配對；隨時可重新洗牌再試。</td>
+                <td>配對成功鎖定並標示 ✓；錯配時以提示文字說明正確方向。</td>
+                <td>01_南勢阿美生活會話第一冊conversation_book.pdf（第3、9、13、15、17課）</td>
+                <td>實測 6 組配對可順利完成或重試，鍵盤 Tab 與 Enter 皆可操作。</td>
+              </tr>
+              <tr>
+                <td>單元三：天氣與交通</td>
+                <td>展示天氣、地點、交通詞彙與句型詞卡排序挑戰。</td>
+                <td>依序點擊詞卡放入作答槽，可點退回或一鍵清空，最後按核對順序。</td>
+                <td>立即比對句子順序，正確予以鼓勵與紀錄；錯誤提供首字提示。</td>
+                <td>01_南勢阿美生活會話第一冊conversation_book.pdf（第4、5、6、14、19課）</td>
+                <td>實測 2 題排序均可完整作答、退回詞卡與重置。</td>
+              </tr>
+              <tr>
+                <td>單元四：文化與祭典</td>
+                <td>展示部落祭典與民族詞彙、第30課差異註記及書寫系統輸入題。</td>
+                <td>依中文題目在輸入欄鍵入南勢阿美語單字並核對。</td>
+                <td>核對正確給予文化補充回饋；錯誤提醒喉塞音撇號並可重試。</td>
+                <td>01_南勢阿美生活會話第一冊conversation_book.pdf（第18、20、28、29、30課）</td>
+                <td>輸入欄具備上方可見 label，且支援正確答案、錯誤提示與再試一次。</td>
+              </tr>
+              <tr>
+                <td>全冊詞彙復習庫</td>
+                <td>提供全部核心詞彙即時搜尋與單元篩選功能。</td>
+                <td>輸入關鍵字或選擇單元篩選，點選「返回複習」可隨時跳回。</td>
+                <td>即時顯示符合筆數與詞彙卡片，無結果時顯示引導文字。</td>
+                <td>01_南勢阿美生活會話第一冊conversation_book.pdf（全冊詞彙表）</td>
+                <td>輸入中文字或族語字能正確篩選；無符合資料時不報錯。</td>
+              </tr>
+              <tr>
+                <td>最終任務、自評與完成頁</td>
+                <td>跨單元綜合 2 題、學生自評表、完成徽章、無個資成果匯出與重設。</td>
+                <td>完成綜合題與 3 項自評，下載純文字成果摘要或二段式確認重設。</td>
+                <td>5 項任務全過關後完成徽章轉為「學習任務已達成」，並寫入操作日誌。</td>
+                <td>詞彙題源自南勢阿美手冊；自評與評量規準參考 01_教案.docx 並標示【教學設計建議】</td>
+                <td>無任何姓名/座號/帳號欄位；使用 <code>notebookAppApi</code> 持久化，關閉重開仍保留紀錄。</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    /* ========================
+       1. 嚴格忠於來源之資料庫
+       ======================== */
+    const VOCAB_BANK = [
+      // 單元一：問候、自我介紹與家人稱謂
+      { id: `u1_v1`, unit: 1, lesson: `第1課`, amis: `ratar`, zh: `早`, example: `Vaw! U ratar a talacuwa kisu?` },
+      { id: `u1_v2`, unit: 1, lesson: `第1課`, amis: `kisu`, zh: `你`, example: `Kapah haw kisu?` },
+      { id: `u1_v3`, unit: 1, lesson: `第1課`, amis: `kapah`, zh: `好`, example: `Hay, kapah tu.` },
+      { id: `u1_v4`, unit: 1, lesson: `第1課`, amis: `matu'asay`, zh: `長輩`, example: `A milisu' kaku tu matu'asay.` },
+      { id: `u1_v5`, unit: 1, lesson: `第2課`, amis: `ngangan`, zh: `名字`, example: `Ci Lisin ku ngangan nu maku.` },
+      { id: `u1_v6`, unit: 1, lesson: `第2課`, amis: `cavay`, zh: `朋友`, example: `U cavay aku ci Kawasaki.` },
+      { id: `u1_v7`, unit: 1, lesson: `第2課`, amis: `kaku`, zh: `我`, example: `Ci Ciyaw kaku.` },
+      { id: `u1_v8`, unit: 1, lesson: `第2課`, amis: `ma'ulah`, zh: `喜歡`, example: `Ma'ulah cira tu serangawan nu pangcah.` },
+      { id: `u1_v9`, unit: 1, lesson: `第9課`, amis: `vaki`, zh: `阿公`, example: `Mapasuvana'ay yari ni vaki aci vayi kisu.` },
+      { id: `u1_v10`, unit: 1, lesson: `第9課`, amis: `vayi`, zh: `阿嬤`, example: `U vayi ku midiputay.` },
+      { id: `u1_v11`, unit: 1, lesson: `第11課`, amis: `malekaka`, zh: `兄弟姐妹`, example: `Tatulu kami a malekaka.` },
+      { id: `u1_v12`, unit: 1, lesson: `第11課`, amis: `lutungay`, zh: `嬰兒`, example: `U lutungay hen, u vayi ku midiputay.` },
+
+      // 單元二：日常需求、飲食與身體健康
+      { id: `u2_v1`, unit: 2, lesson: `第3課`, amis: `masulep`, zh: `肚子餓`, example: `Masulep kaku, ira haw ku kakaenen?` },
+      { id: `u2_v2`, unit: 2, lesson: `第3課`, amis: `masu'aw`, zh: `口渴`, example: `Masu'aw, ira haw ku nanum?` },
+      { id: `u2_v3`, unit: 2, lesson: `第3課`, amis: `nanum`, zh: `水`, example: `Masu'aw, ira haw ku nanum?` },
+      { id: `u2_v4`, unit: 2, lesson: `第3課`, amis: `hemay`, zh: `飯`, example: `Caay pivecul, u hemay ku taenekay.` },
+      { id: `u2_v5`, unit: 2, lesson: `第9課`, amis: `turun`, zh: `麻糬`, example: `Cu! cu! cu! U tatangicen nu maku a turun.` },
+      { id: `u2_v6`, unit: 2, lesson: `第13課`, amis: `kawpir`, zh: `地瓜葉`, example: `U kawpir atu papak pataynien isaw.` },
+      { id: `u2_v7`, unit: 2, lesson: `第13課`, amis: `papak`, zh: `南瓜心`, example: `U kawpir atu papak pataynien isaw.` },
+      { id: `u2_v8`, unit: 2, lesson: `第13課`, amis: `kavi`, zh: `湯`, example: `Ira ku: kavi nu dungec.` },
+      { id: `u2_v9`, unit: 2, lesson: `第17課`, amis: `alesu`, zh: `好吃`, example: `Alesu ku nisasirawan saan.` },
+      { id: `u2_v10`, unit: 2, lesson: `第17課`, amis: `hakhak`, zh: `糯米飯`, example: `Ira ku kacumuli, u kalang, u pahku atu hakhak.` },
+      { id: `u2_v11`, unit: 2, lesson: `第15課`, amis: `adada`, zh: `生病`, example: `Adada ku vavahi yaku.` },
+      { id: `u2_v12`, unit: 2, lesson: `第15課`, amis: `vaedet`, zh: `發燒`, example: `Hina adada kaku, vaedet.` },
+
+      // 單元三：天氣、季節、地點與交通
+      { id: `u3_v1`, unit: 3, lesson: `第3課`, amis: `cidal`, zh: `太陽`, example: `Vaw, ina cidal.` },
+      { id: `u3_v2`, unit: 3, lesson: `第4課`, amis: `cidalan`, zh: `晴天`, example: `Mamaan ku remiad anini? Cidalan.` },
+      { id: `u3_v3`, unit: 3, lesson: `第4課`, amis: `valiyusan`, zh: `颱風天`, example: `A valiyusan sa ku nikatengilan tu tilivi.` },
+      { id: `u3_v4`, unit: 3, lesson: `第5課`, amis: `lalud`, zh: `夏天`, example: `U lalud ku ka'ulahan nu maku.` },
+      { id: `u3_v5`, unit: 3, lesson: `第19課`, amis: `sariwsiwan`, zh: `秋天`, example: `U sariwsiwan ku ka'ulahan nu maku.` },
+      { id: `u3_v6`, unit: 3, lesson: `第5課`, amis: `kasienawan`, zh: `冬天`, example: `I kasienawan kaku a suvucen.` },
+      { id: `u3_v7`, unit: 3, lesson: `第1課`, amis: `luma'`, zh: `家`, example: `A pakapina a remiad i luma'?` },
+      { id: `u3_v8`, unit: 3, lesson: `第5課`, amis: `yuvin`, zh: `郵局`, example: `Mavuhat ku yuvin haw?` },
+      { id: `u3_v9`, unit: 3, lesson: `第6課`, amis: `cacaliwan tu cudad`, zh: `圖書館`, example: `Icuwa saw ku cacaliwan tu cudad?` },
+      { id: `u3_v10`, unit: 3, lesson: `第14課`, amis: `midakaw`, zh: `搭乘；坐車`, example: `Midakaw tu vasu.` },
+      { id: `u3_v11`, unit: 3, lesson: `第14課`, amis: `karireng`, zh: `車子(總稱)`, example: `Caay ka cacelcel ku karireng.` },
+      { id: `u3_v12`, unit: 3, lesson: `第14課`, amis: `silamalay`, zh: `火車`, example: `Kalamkam ku silamalay sa.` },
+
+      // 單元四：部落文化、祭典、興趣與民族
+      { id: `u4_v1`, unit: 4, lesson: `第9課`, amis: `niyaru'`, zh: `部落`, example: `Taluma i niyaru'.` },
+      { id: `u4_v2`, unit: 4, lesson: `第2課`, amis: `serangawan`, zh: `文化`, example: `Ma'ulah cira tu serangawan nu pangcah.` },
+      { id: `u4_v3`, unit: 4, lesson: `第20課`, amis: `kalalikidan`, zh: `豐年祭`, example: `A katangasaan tu ku kalalikidan.` },
+      { id: `u4_v4`, unit: 4, lesson: `第28課`, amis: `lusid`, zh: `傳統服`, example: `Vangcal ku lusid nu misu serisering saan.` },
+      { id: `u4_v5`, unit: 4, lesson: `第28課`, amis: `serisering`, zh: `鈴鐺`, example: `Vangcal ku lusid nu misu serisering saan.` },
+      { id: `u4_v6`, unit: 4, lesson: `第19課`, amis: `remadiw`, zh: `唱歌`, example: `Ruma satu i, remadiw, misakeru.` },
+      { id: `u4_v7`, unit: 4, lesson: `第19課`, amis: `misakeru`, zh: `跳舞`, example: `Mikihatiya haw kisu a remadiw, a misakeru?` },
+      { id: `u4_v8`, unit: 4, lesson: `第29課`, amis: `laedis`, zh: `捕魚祭`, example: `Micidek ku laedis hananay.` },
+      { id: `u4_v9`, unit: 4, lesson: `第29課`, amis: `paysin`, zh: `禁忌`, example: `Ira ku paysin haw nu heni?` },
+      { id: `u4_v10`, unit: 4, lesson: `第18課`, amis: `midanguy`, zh: `在游泳`, example: `Maulah kaku a midanguy.` },
+      { id: `u4_v11`, unit: 4, lesson: `第30課`, amis: `yancumin`, zh: `原住民`, example: `Pina a maemin ku yancumin?` },
+      { id: `u4_v12`, unit: 4, lesson: `第30課`, amis: `Pangcah`, zh: `阿美族`, example: `U Pangcah.` }
+    ];
+
+    const U1_QUESTIONS = [
+      {
+        prompt: `在《01_南勢阿美生活會話第一冊conversation_book.pdf》第2課詞彙中，「ngangan」是什麼意思？`,
+        options: [`名字`, `朋友`, `學校`, `肚子餓`],
+        answerIndex: 0,
+        hint: `想想自我介紹句「Ci Lisin ku ngangan nu maku.（我叫 Lisin）」。`,
+        explain: `來源：第2課詞彙表第1詞「ngangan：名字」。`
+      },
+      {
+        prompt: `在第9課與第11課中，「vaki」與「vayi」分別指哪兩位家人？`,
+        options: [`哥哥與姊姊`, `阿公與阿嬤`, `爸爸與媽媽`, `老師與朋友`],
+        answerIndex: 1,
+        hint: `第9課對話提到放假回部落時，跟著這兩位長輩學習族語。`,
+        explain: `來源：第9課詞彙表第8詞「vaki：阿公」、第9詞「vayi：阿嬤」。`
+      },
+      {
+        prompt: `在第11課中，「Tatulu kami a malekaka.」裡的「malekaka」是什麼意思？`,
+        options: [`兄弟姐妹`, `幼稚園`, `嬰兒`, `部落`],
+        answerIndex: 0,
+        hint: `Miku' 問 Lahuk「Papina ku malekakaay nu misu?（你有幾個……？）」。`,
+        explain: `來源：第11課詞彙表第1詞「malekaka：兄弟姐妹」。`
+      }
+    ];
+
+    const U2_PAIRS = [
+      { id: `p1`, amis: `masulep`, zh: `肚子餓` },
+      { id: `p2`, amis: `nanum`, zh: `水` },
+      { id: `p3`, amis: `hemay`, zh: `飯` },
+      { id: `p4`, amis: `turun`, zh: `麻糬` },
+      { id: `p5`, amis: `kawpir`, zh: `地瓜葉` },
+      { id: `p6`, amis: `adada`, zh: `生病` }
+    ];
+
+    const U3_ORDERS = [
+      {
+        prompt: `題目1（第4課對話）：請排成「今天天氣怎麼樣？」的南勢阿美語問句：`,
+        tokens: [`Mamaan`, `ku`, `remiad`, `anini?`],
+        hint: `第4課標題正是這句話：以疑問詞「Mamaan」開頭，時間詞「anini?」放句尾。`,
+        explain: `來源：第4課標題與對話第1句「Mamaan ku remiad anini?（今天天氣怎麼樣？）」。`
+      },
+      {
+        prompt: `題目2（第2課對話）：請排成「我叫 Lisin。」的南勢阿美語自我介紹（取自第2課首句前半）：`,
+        tokens: [`Ci`, `Lisin`, `ku`, `ngangan`, `nu`, `maku.`],
+        hint: `人名「Lisin」前面加上人名標記「Ci」，接著是「ku ngangan（名字）」。`,
+        explain: `來源：第2課對話第1句「Ci Lisin ku ngangan nu maku」。`
+      }
+    ];
+
+    const U4_INPUTS = [
+      {
+        prompt: `第1題（第9課詞彙）：「部落」的南勢阿美語怎麼拼寫？（含喉塞音撇號）`,
+        answer: `niyaru'`,
+        altAnswers: [`niyaru'`],
+        hint: `共有7個字元（6個字母＋最後1個撇號），字首是 n，字尾是 u'。`,
+        explain: `來源：第9課詞彙表第6詞「niyaru'：部落」。`
+      },
+      {
+        prompt: `第2題（第20課詞彙）：「豐年祭」的南勢阿美語怎麼拼寫？`,
+        answer: `kalalikidan`,
+        altAnswers: [`kalalikidan`],
+        hint: `以 ka- 開頭，中間有 lalikid，以 -an 結尾，共11個字母。`,
+        explain: `來源：第20課詞彙表第2詞「kalalikidan：豐年祭」。`
+      },
+      {
+        prompt: `第3題（第28課詞彙）：「傳統服」的南勢阿美語怎麼拼寫？`,
+        answer: `lusid`,
+        altAnswers: [`lusid`],
+        hint: `字首是 l，共有5個英文字母，第28課對話說它綴有許多鈴鐺。`,
+        explain: `來源：第28課詞彙表第2詞「lusid：傳統服」。`
+      }
+    ];
+
+    const FINAL_QUESTIONS = [
+      {
+        prompt: `綜合題1（第29課）：當外賓想參加海祭（laedis）時，族人 Kuniyu' 強調最重要必須做到什麼？`,
+        options: [
+          `抱著尊重的態度並遵守部落的禁忌（paysin）`,
+          `一定要自己帶麻糬去餐廳`,
+          `只能搭太魯閣號前往`
+        ],
+        answerIndex: 0,
+        explain: `來源：第29課對話「Anu mavana' tu ngudu atu lisin nu niyam dengay tu a mikihatiya.（只要抱著尊重的態度並遵守我們的禁忌很歡迎你來參加）」。`
+      },
+      {
+        prompt: `綜合題2（第30課）：在《01_南勢阿美生活會話第一冊conversation_book.pdf》第30課對話中，人數最多的是哪一族？`,
+        options: [
+          `U Pangcah（阿美族）`,
+          `U Tesaw（邵族）`,
+          `U Taluku（太魯閣族）`
+        ],
+        answerIndex: 0,
+        explain: `來源：第30課對話「Icuwaan a vinacadan ku sa'alumanay? — U Pangcah.（人數最多的是哪一族？— 是阿美族。）」。`
+      }
+    ];
+
+    /* ========================
+       2. 應用程式狀態管理
+       ======================== */
+    let appState = {
+      masteredVocab: [],
+      groupTasks: { u1_coop1: false, u1_coop2: false },
+      u1Index: 0,
+      u1Solved: [],
+      u2MatchedIds: [],
+      u3Index: 0,
+      u3Solved: [],
+      u4Index: 0,
+      u4Solved: [],
+      finalIndex: 0,
+      finalSolved: [],
+      selfAssess: { self1: ``, self2: ``, self3: `` },
+      logs: []
+    };
+
+    let u2SelectedLeft = null;
+    let u2RightOrder = [];
+    let u3ChosenIndexes = [];
+
+    function addLog(message) {
+      if (!Array.isArray(appState.logs)) appState.logs = [];
+      const stepNum = appState.logs.length + 1;
+      appState.logs.unshift(`步驟 ${stepNum}｜${message}`);
+      if (appState.logs.length > 20) appState.logs.pop();
+      renderLogs();
+    }
+
+    async function persistState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+          await window.notebookAppApi.setAppState(appState);
+        }
+      } catch (e) {
+        // Fallback silently if shim unavailable
+      }
+      updateProgressUI();
+    }
+
+    function renderLogs() {
+      const list = document.getElementById('op-log-list');
+      if (!list) return;
+      if (!appState.logs || appState.logs.length === 0) {
+        list.innerHTML = `<li class="log-item">尚無操作紀錄，請開始進行單元一互動任務。</li>`;
+        return;
+      }
+      list.innerHTML = appState.logs.map((entry) => `<li class="log-item">${escapeHtml(entry)}</li>`).join('');
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    /* ========================
+       3. 單字卡渲染與熟練標記
+       ======================== */
+    function renderUnitVocab(unitNum, containerId) {
+      const grid = document.getElementById(containerId);
+      if (!grid) return;
+      const items = VOCAB_BANK.filter((v) => v.unit === unitNum);
+      grid.innerHTML = items.map((v) => {
+        const isDone = appState.masteredVocab.includes(v.id);
+        return `
+          <article class="vocab-card">
+            <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:var(--space-xs);">
+              <span class="vocab-word">${escapeHtml(v.amis)}</span>
+              <span class="source-tag">${escapeHtml(v.lesson)}</span>
+            </div>
+            <div class="vocab-zh">${escapeHtml(v.zh)}</div>
+            <div class="vocab-meta">例句：${escapeHtml(v.example)}</div>
+            <button type="button" class="btn ${isDone ? 'btn-primary' : 'btn-secondary'}" style="margin-top:auto;" onclick="toggleMastered('${v.id}')">
+              ${isDone ? '✓ 已熟練此詞' : '標記為已熟練'}
+            </button>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function toggleMastered(vocabId) {
+      const idx = appState.masteredVocab.indexOf(vocabId);
+      const item = VOCAB_BANK.find((v) => v.id === vocabId);
+      if (idx === -1) {
+        appState.masteredVocab.push(vocabId);
+        if (item) addLog(`標記熟練單字：${item.amis}（${item.zh}）`);
+      } else {
+        appState.masteredVocab.splice(idx, 1);
+      }
+      renderAllUnitVocabs();
+      filterVocabBank();
+      persistState();
+    }
+
+    function renderAllUnitVocabs() {
+      renderUnitVocab(1, 'u1-vocab-grid');
+      renderUnitVocab(2, 'u2-vocab-grid');
+      renderUnitVocab(3, 'u3-vocab-grid');
+      renderUnitVocab(4, 'u4-vocab-grid');
+    }
+
+    function toggleGroupTask(key, checked) {
+      appState.groupTasks[key] = Boolean(checked);
+      addLog(`更新小組合作任務「${key}」：${checked ? '已完成' : '取消勾選'}`);
+      persistState();
+    }
+
+    /* ========================
+       4. 單元一：四選一測驗
+       ======================== */
+    function renderU1Question() {
+      const q = U1_QUESTIONS[appState.u1Index];
+      const counter = document.getElementById('u1-q-counter');
+      const text = document.getElementById('u1-q-text');
+      const opts = document.getElementById('u1-q-options');
+      const fb = document.getElementById('u1-feedback');
+      if (!q || !counter || !text || !opts || !fb) return;
+
+      counter.textContent = `第 ${appState.u1Index + 1} 題／共 ${U1_QUESTIONS.length} 題（已完成 ${appState.u1Solved.length} 題）`;
+      text.textContent = q.prompt;
+      fb.className = 'feedback-box';
+      fb.textContent = '';
+
+      opts.innerHTML = q.options.map((opt, idx) => `
+        <button type="button" class="quiz-option" onclick="answerU1(${idx}, this)">
+          <span>${String.fromCharCode(65 + idx)}. ${escapeHtml(opt)}</span>
+        </button>
+      `).join('');
+    }
+
+    function answerU1(selectedIdx, btnEl) {
+      const q = U1_QUESTIONS[appState.u1Index];
+      const fb = document.getElementById('u1-feedback');
+      const opts = document.querySelectorAll('#u1-q-options .quiz-option');
+      if (!q || !fb) return;
+
+      opts.forEach((b) => { b.classList.remove('is-correct', 'is-wrong'); });
+      if (selectedIdx === q.answerIndex) {
+        if (btnEl) btnEl.classList.add('is-correct');
+        fb.className = 'feedback-box is-visible is-success';
+        fb.innerHTML = `<strong>✓ 答對了！</strong> ${escapeHtml(q.explain)}`;
+        if (!appState.u1Solved.includes(appState.u1Index)) {
+          appState.u1Solved.push(appState.u1Index);
+        }
+        addLog(`單元一選擇題第 ${appState.u1Index + 1} 題答對`);
+        persistState();
+        const counter = document.getElementById('u1-q-counter');
+        if (counter) counter.textContent = `第 ${appState.u1Index + 1} 題／共 ${U1_QUESTIONS.length} 題（已完成 ${appState.u1Solved.length} 題）`;
+      } else {
+        if (btnEl) btnEl.classList.add('is-wrong');
+        fb.className = 'feedback-box is-visible is-error';
+        fb.innerHTML = `<strong>✕ 再試一次！</strong> 這不是正確答案喔，請點「查看提示」或回到詞卡區複習。`;
+        addLog(`單元一選擇題第 ${appState.u1Index + 1} 題嘗試未通過，準備重試`);
+        persistState();
+      }
+    }
+
+    function showU1Hint() {
+      const q = U1_QUESTIONS[appState.u1Index];
+      const fb = document.getElementById('u1-feedback');
+      if (!q || !fb) return;
+      fb.className = 'feedback-box is-visible is-hint';
+      fb.innerHTML = `<strong>提示：</strong> ${escapeHtml(q.hint)}`;
+    }
+
+    function nextU1Question() {
+      appState.u1Index = (appState.u1Index + 1) % U1_QUESTIONS.length;
+      renderU1Question();
+    }
+
+    function resetU1Quiz() {
+      appState.u1Index = 0;
+      appState.u1Solved = [];
+      addLog(`重設單元一選擇題挑戰`);
+      renderU1Question();
+      persistState();
+    }
+
+    /* ========================
+       5. 單元二：配對互動盤
+       ======================== */
+    function shuffleArray(arr) {
+      const copy = arr.slice();
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        const tmp = copy[i];
+        copy[i] = copy[j];
+        copy[j] = tmp;
+      }
+      return copy;
+    }
+
+    function renderU2Match() {
+      const leftEl = document.getElementById('u2-match-left');
+      const rightEl = document.getElementById('u2-match-right');
+      if (!leftEl || !rightEl) return;
+
+      if (u2RightOrder.length === 0) {
+        u2RightOrder = shuffleArray(U2_PAIRS);
+      }
+
+      leftEl.innerHTML = U2_PAIRS.map((p) => {
+        const matched = appState.u2MatchedIds.includes(p.id);
+        const selected = u2SelectedLeft === p.id;
+        return `
+          <button type="button" class="match-btn ${matched ? 'is-matched' : ''} ${selected ? 'is-selected' : ''}"
+            ${matched ? 'disabled' : ''} onclick="selectU2Left('${p.id}')">
+            <span style="font-family:var(--font-label);">${escapeHtml(p.amis)}</span>
+            <span>${matched ? '✓ 已配對' : (selected ? '選取中' : '點選')}</span>
+          </button>
+        `;
+      }).join('');
+
+      rightEl.innerHTML = u2RightOrder.map((p) => {
+        const matched = appState.u2MatchedIds.includes(p.id);
+        return `
+          <button type="button" class="match-btn ${matched ? 'is-matched' : ''}"
+            ${matched ? 'disabled' : ''} onclick="selectU2Right('${p.id}')">
+            <span>${escapeHtml(p.zh)}</span>
+            <span>${matched ? '✓' : '配對'}</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function selectU2Left(id) {
+      if (appState.u2MatchedIds.includes(id)) return;
+      u2SelectedLeft = id;
+      renderU2Match();
+    }
+
+    function selectU2Right(rightId) {
+      const fb = document.getElementById('u2-feedback');
+      if (!fb) return;
+      if (!u2SelectedLeft) {
+        fb.className = 'feedback-box is-visible is-hint';
+        fb.innerHTML = `<strong>提示：</strong> 請先點選左邊一個南勢阿美語單字，再點右邊中文意思。`;
+        return;
+      }
+      if (u2SelectedLeft === rightId) {
+        appState.u2MatchedIds.push(rightId);
+        const item = U2_PAIRS.find((x) => x.id === rightId);
+        u2SelectedLeft = null;
+        renderU2Match();
+        if (appState.u2MatchedIds.length === U2_PAIRS.length) {
+          fb.className = 'feedback-box is-visible is-success';
+          fb.innerHTML = `<strong>✓ 太棒了！全部 6 組配對完成！</strong> 你已認識這 6 個南勢阿美語飲食與健康單字。`;
+        } else {
+          fb.className = 'feedback-box is-visible is-success';
+          fb.innerHTML = `<strong>✓ 配對成功：</strong> ${item ? escapeHtml(item.amis + ' ＝ ' + item.zh) : ''}（已完成 ${appState.u2MatchedIds.length} / ${U2_PAIRS.length} 組）`;
+        }
+        addLog(`單元二配對成功：${item ? item.amis : rightId}`);
+        persistState();
+      } else {
+        fb.className = 'feedback-box is-visible is-error';
+        fb.innerHTML = `<strong>✕ 配對不符合喔！</strong> 請點「查看配對提示」或再試一次。`;
+        u2SelectedLeft = null;
+        renderU2Match();
+      }
+    }
+
+    function showU2Hint() {
+      const fb = document.getElementById('u2-feedback');
+      if (!fb) return;
+      const remain = U2_PAIRS.find((p) => !appState.u2MatchedIds.includes(p.id));
+      fb.className = 'feedback-box is-visible is-hint';
+      if (remain) {
+        fb.innerHTML = `<strong>配對提示：</strong> 試著找找看，詞卡區裡 <code>${escapeHtml(remain.amis)}</code> 的中文意思是不是「${escapeHtml(remain.zh)}」？`;
+      } else {
+        fb.innerHTML = `<strong>提示：</strong> 全部 6 組都已經配對完成了！`;
+      }
+    }
+
+    function resetU2Match() {
+      appState.u2MatchedIds = [];
+      u2SelectedLeft = null;
+      u2RightOrder = shuffleArray(U2_PAIRS);
+      const fb = document.getElementById('u2-feedback');
+      if (fb) { fb.className = 'feedback-box'; fb.textContent = ''; }
+      addLog(`重設單元二配對挑戰`);
+      renderU2Match();
+      persistState();
+    }
+
+    /* ========================
+       6. 單元三：句型詞卡排序
+       ======================== */
+    let u3ShuffledTokens = [];
+
+    function initU3Tokens() {
+      const item = U3_ORDERS[appState.u3Index];
+      if (!item) return;
+      u3ShuffledTokens = shuffleArray(item.tokens.map((t, idx) => ({ text: t, origIdx: idx })));
+      u3ChosenIndexes = [];
+    }
+
+    function renderU3Order() {
+      const item = U3_ORDERS[appState.u3Index];
+      const promptEl = document.getElementById('u3-order-prompt');
+      const trayEl = document.getElementById('u3-order-tray');
+      const poolEl = document.getElementById('u3-token-pool');
+      if (!item || !promptEl || !trayEl || !poolEl) return;
+
+      promptEl.textContent = `${item.prompt}（已完成 ${appState.u3Solved.length} / ${U3_ORDERS.length} 句）`;
+
+      if (u3ShuffledTokens.length === 0) initU3Tokens();
+
+      if (u3ChosenIndexes.length === 0) {
+        trayEl.innerHTML = `<span style="color:var(--on-surface-variant);">請點擊下方詞卡，依正確順序排進這裡……</span>`;
+      } else {
+        trayEl.innerHTML = u3ChosenIndexes.map((poolIdx, trayPos) => `
+          <button type="button" class="word-chip" onclick="removeU3Token(${trayPos})" aria-label="移出詞卡 ${escapeHtml(u3ShuffledTokens[poolIdx].text)}">
+            ${escapeHtml(u3ShuffledTokens[poolIdx].text)} ✕
+          </button>
+        `).join('');
+      }
+
+      poolEl.innerHTML = u3ShuffledTokens.map((tok, poolIdx) => {
+        const used = u3ChosenIndexes.includes(poolIdx);
+        return `
+          <button type="button" class="word-chip ${used ? 'is-used' : ''}" ${used ? 'disabled' : ''} onclick="pickU3Token(${poolIdx})">
+            ${escapeHtml(tok.text)}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function pickU3Token(poolIdx) {
+      if (u3ChosenIndexes.includes(poolIdx)) return;
+      u3ChosenIndexes.push(poolIdx);
+      renderU3Order();
+    }
+
+    function removeU3Token(trayPos) {
+      u3ChosenIndexes.splice(trayPos, 1);
+      renderU3Order();
+    }
+
+    function checkU3Order() {
+      const item = U3_ORDERS[appState.u3Index];
+      const fb = document.getElementById('u3-feedback');
+      if (!item || !fb) return;
+
+      const built = u3ChosenIndexes.map((idx) => u3ShuffledTokens[idx].text).join(' ');
+      const target = item.tokens.join(' ');
+      if (built === target) {
+        fb.className = 'feedback-box is-visible is-success';
+        fb.innerHTML = `<strong>✓ 順序完全正確！</strong> 「${escapeHtml(target)}」— ${escapeHtml(item.explain)}`;
+        if (!appState.u3Solved.includes(appState.u3Index)) {
+          appState.u3Solved.push(appState.u3Index);
+        }
+        addLog(`單元三句型排序第 ${appState.u3Index + 1} 題完成`);
+        persistState();
+        renderU3Order();
+      } else {
+        fb.className = 'feedback-box is-visible is-error';
+        fb.innerHTML = `<strong>✕ 詞序還差一點點！</strong> 請檢查所有詞卡是否都已排入，或點「查看提示」確認第一個詞。`;
+      }
+    }
+
+    function showU3Hint() {
+      const item = U3_ORDERS[appState.u3Index];
+      const fb = document.getElementById('u3-feedback');
+      if (!item || !fb) return;
+      fb.className = 'feedback-box is-visible is-hint';
+      fb.innerHTML = `<strong>排序提示：</strong> ${escapeHtml(item.hint)}`;
+    }
+
+    function resetU3Current() {
+      u3ChosenIndexes = [];
+      const fb = document.getElementById('u3-feedback');
+      if (fb) { fb.className = 'feedback-box'; fb.textContent = ''; }
+      renderU3Order();
+    }
+
+    function nextU3Order() {
+      appState.u3Index = (appState.u3Index + 1) % U3_ORDERS.length;
+      initU3Tokens();
+      const fb = document.getElementById('u3-feedback');
+      if (fb) { fb.className = 'feedback-box'; fb.textContent = ''; }
+      renderU3Order();
+    }
+
+    /* ========================
+       7. 單元四：書寫系統輸入題
+       ======================== */
+    function renderU4Spelling() {
+      const item = U4_INPUTS[appState.u4Index];
+      const promptEl = document.getElementById('u4-input-prompt');
+      const inputEl = document.getElementById('u4-spell-input');
+      const fb = document.getElementById('u4-feedback');
+      if (!item || !promptEl || !inputEl || !fb) return;
+      promptEl.textContent = `${item.prompt}（已完成 ${appState.u4Solved.length} / ${U4_INPUTS.length} 題）`;
+      inputEl.value = '';
+      fb.className = 'feedback-box';
+      fb.textContent = '';
+    }
+
+    function checkU4Spelling() {
+      const item = U4_INPUTS[appState.u4Index];
+      const inputEl = document.getElementById('u4-spell-input');
+      const fb = document.getElementById('u4-feedback');
+      if (!item || !inputEl || !fb) return;
+
+      const userVal = inputEl.value.trim().toLowerCase().replace(/’/g, `'`);
+      if (!userVal) {
+        fb.className = 'feedback-box is-visible is-hint';
+        fb.innerHTML = `<strong>提示：</strong> 請先在上方輸入欄鍵入南勢阿美語單字喔！`;
+        return;
+      }
+
+      if (userVal === item.answer.toLowerCase()) {
+        fb.className = 'feedback-box is-visible is-success';
+        fb.innerHTML = `<strong>✓ 拼寫正確！</strong> <code>${escapeHtml(item.answer)}</code> — ${escapeHtml(item.explain)}`;
+        if (!appState.u4Solved.includes(appState.u4Index)) {
+          appState.u4Solved.push(appState.u4Index);
+        }
+        addLog(`單元四拼寫輸入第 ${appState.u4Index + 1} 題正確（${item.answer}）`);
+        persistState();
+        const promptEl = document.getElementById('u4-input-prompt');
+        if (promptEl) promptEl.textContent = `${item.prompt}（已完成 ${appState.u4Solved.length} / ${U4_INPUTS.length} 題）`;
+      } else {
+        fb.className = 'feedback-box is-visible is-error';
+        fb.innerHTML = `<strong>✕ 拼寫還不完全對喔！</strong> 注意字母順序與是否需要加上喉塞音撇號 <code>'</code>，可點「查看字首與字數提示」。`;
+      }
+    }
+
+    function showU4Hint() {
+      const item = U4_INPUTS[appState.u4Index];
+      const fb = document.getElementById('u4-feedback');
+      if (!item || !fb) return;
+      fb.className = 'feedback-box is-visible is-hint';
+      fb.innerHTML = `<strong>拼寫提示：</strong> ${escapeHtml(item.hint)}`;
+    }
+
+    function nextU4Spelling() {
+      appState.u4Index = (appState.u4Index + 1) % U4_INPUTS.length;
+      renderU4Spelling();
+    }
+
+    function resetU4Input() {
+      const inputEl = document.getElementById('u4-spell-input');
+      const fb = document.getElementById('u4-feedback');
+      if (inputEl) inputEl.value = '';
+      if (fb) { fb.className = 'feedback-box'; fb.textContent = ''; }
+    }
+
+    /* ========================
+       8. 全冊詞彙復習庫篩選
+       ======================== */
+    function filterVocabBank() {
+      const searchEl = document.getElementById('vocab-search-input');
+      const unitEl = document.getElementById('vocab-unit-filter');
+      const countEl = document.getElementById('explorer-count');
+      const resEl = document.getElementById('explorer-results');
+      if (!searchEl || !unitEl || !countEl || !resEl) return;
+
+      const kw = searchEl.value.trim().toLowerCase();
+      const unitVal = unitEl.value;
+      const filtered = VOCAB_BANK.filter((v) => {
+        const matchUnit = unitVal === 'all' || String(v.unit) === unitVal;
+        const matchKw = !kw || v.amis.toLowerCase().includes(kw) || v.zh.toLowerCase().includes(kw) || v.lesson.includes(kw);
+        return matchUnit && matchKw;
+      });
+
+      countEl.textContent = `目前顯示 ${filtered.length} 個核心南勢阿美語單字詞`;
+      if (filtered.length === 0) {
+        resEl.innerHTML = `<div class="callout" style="grid-column:1/-1;">找不到符合「${escapeHtml(kw)}」的詞彙，請清空搜尋條件或切換其他單元主題。</div>`;
+        return;
+      }
+
+      resEl.innerHTML = filtered.map((v) => {
+        const isDone = appState.masteredVocab.includes(v.id);
+        return `
+          <article class="vocab-card">
+            <div style="display:flex; justify-content:space-between; gap:var(--space-xs);">
+              <span class="vocab-word">${escapeHtml(v.amis)}</span>
+              <span class="source-tag">${escapeHtml(v.lesson)}</span>
+            </div>
+            <div class="vocab-zh">${escapeHtml(v.zh)}</div>
+            <div class="vocab-meta">單元${v.unit}｜例句：${escapeHtml(v.example)}</div>
+            <button type="button" class="btn ${isDone ? 'btn-primary' : 'btn-secondary'}" style="margin-top:auto;" onclick="toggleMastered('${v.id}')">
+              ${isDone ? '✓ 已熟練此詞' : '標記為已熟練'}
+            </button>
+          </article>
+        `;
+      }).join('');
+    }
+
+    /* ========================
+       9. 最終任務、自評與進度結算
+       ======================== */
+    function renderFinalQuiz() {
+      const q = FINAL_QUESTIONS[appState.finalIndex];
+      const textEl = document.getElementById('final-q-text');
+      const optsEl = document.getElementById('final-q-options');
+      const fb = document.getElementById('final-feedback');
+      if (!q || !textEl || !optsEl || !fb) return;
+
+      textEl.textContent = `${q.prompt}（總闖關已完成 ${appState.finalSolved.length} / ${FINAL_QUESTIONS.length} 題）`;
+      fb.className = 'feedback-box';
+      fb.textContent = '';
+
+      optsEl.innerHTML = q.options.map((opt, idx) => `
+        <button type="button" class="quiz-option" onclick="answerFinal(${idx}, this)">
+          <span>${String.fromCharCode(65 + idx)}. ${escapeHtml(opt)}</span>
+        </button>
+      `).join('');
+    }
+
+    function answerFinal(idx, btnEl) {
+      const q = FINAL_QUESTIONS[appState.finalIndex];
+      const fb = document.getElementById('final-feedback');
+      const opts = document.querySelectorAll('#final-q-options .quiz-option');
+      if (!q || !fb) return;
+
+      opts.forEach((b) => b.classList.remove('is-correct', 'is-wrong'));
+      if (idx === q.answerIndex) {
+        if (btnEl) btnEl.classList.add('is-correct');
+        fb.className = 'feedback-box is-visible is-success';
+        fb.innerHTML = `<strong>✓ 闖關成功！</strong> ${escapeHtml(q.explain)}`;
+        if (!appState.finalSolved.includes(appState.finalIndex)) {
+          appState.finalSolved.push(appState.finalIndex);
+        }
+        addLog(`最終任務第 ${appState.finalIndex + 1} 題過關`);
+        persistState();
+        const textEl = document.getElementById('final-q-text');
+        if (textEl) textEl.textContent = `${q.prompt}（總闖關已完成 ${appState.finalSolved.length} / ${FINAL_QUESTIONS.length} 題）`;
+      } else {
+        if (btnEl) btnEl.classList.add('is-wrong');
+        fb.className = 'feedback-box is-visible is-error';
+        fb.innerHTML = `<strong>✕ 再想想喔！</strong> 可以回到單元四看看第29課與第30課的對話內容。`;
+      }
+    }
+
+    function nextFinalQuestion() {
+      appState.finalIndex = (appState.finalIndex + 1) % FINAL_QUESTIONS.length;
+      renderFinalQuiz();
+    }
+
+    function resetFinalQuiz() {
+      appState.finalIndex = 0;
+      appState.finalSolved = [];
+      addLog(`重設最終綜合闖關題`);
+      renderFinalQuiz();
+      persistState();
+    }
+
+    function saveSelfAssess(key, val) {
+      appState.selfAssess[key] = val;
+      addLog(`更新學生自評項目（${key}）`);
+      persistState();
+    }
+
+    function restoreControlsFromState() {
+      const c1 = document.getElementById('u1-coop-1');
+      const c2 = document.getElementById('u1-coop-2');
+      if (c1) c1.checked = Boolean(appState.groupTasks.u1_coop1);
+      if (c2) c2.checked = Boolean(appState.groupTasks.u1_coop2);
+
+      ['self1', 'self2', 'self3'].forEach((name) => {
+        const val = appState.selfAssess[name];
+        if (!val) return;
+        const radio = document.querySelector(`input[name="${name}"][value="${val}"]`);
+        if (radio) radio.checked = true;
+      });
+    }
+
+    function updateProgressUI() {
+      const u1Done = appState.u1Solved.length >= 2;
+      const u2Done = appState.u2MatchedIds.length === U2_PAIRS.length;
+      const u3Done = appState.u3Solved.length >= 1;
+      const u4Done = appState.u4Solved.length >= 2;
+      const finalDone = appState.finalSolved.length >= 1;
+
+      const checks = [
+        { id: 'badge-u1', label: 'U1 問候', done: u1Done },
+        { id: 'badge-u2', label: 'U2 飲食', done: u2Done },
+        { id: 'badge-u3', label: 'U3 天氣', done: u3Done },
+        { id: 'badge-u4', label: 'U4 文化', done: u4Done },
+        { id: 'badge-final', label: '總任務', done: finalDone }
+      ];
+
+      let doneCount = 0;
+      checks.forEach((c) => {
+        if (c.done) doneCount++;
+        const el = document.getElementById(c.id);
+        if (el) {
+          el.className = `season-cell ${c.done ? 'is-peak' : 'is-prep'}`;
+          el.textContent = c.done ? `✓ ${c.label}` : c.label;
+        }
+      });
+
+      const pct = Math.round((doneCount / checks.length) * 100);
+      const sumEl = document.getElementById('progress-summary');
+      const barEl = document.getElementById('main-progress-bar');
+      const fillEl = document.getElementById('main-progress-fill');
+      if (sumEl) sumEl.textContent = `已完成 ${doneCount} / ${checks.length} 項任務（${pct}%）`;
+      if (barEl) barEl.setAttribute('aria-valuenow', String(pct));
+      if (fillEl) fillEl.style.width = `${pct}%`;
+
+      const doneText = document.getElementById('done-count-text');
+      const banner = document.getElementById('completion-status-banner');
+      const badgeLabel = document.getElementById('badge-svg-label');
+      if (doneText) doneText.textContent = String(doneCount);
+
+      if (doneCount === checks.length) {
+        if (banner) {
+          banner.className = 'callout';
+          banner.style.background = 'var(--positive-container)';
+          banner.style.color = 'var(--on-primary-container)';
+          banner.innerHTML = `<strong>✓ 恭喜完成「南勢阿美語單字詞學習任務」！</strong> 5 項任務已全數過關，小組已熟練共 ${appState.masteredVocab.length} 個單字詞。`;
+        }
+        if (badgeLabel) badgeLabel.textContent = `✓ 單字詞學習任務已完成！`;
+      } else {
+        if (banner) {
+          banner.className = 'callout';
+          banner.style.background = '';
+          banner.style.color = '';
+          banner.innerHTML = `尚未完成全部 5 項關卡（目前已過關 <strong>${doneCount}</strong> / 5 項）。完成單元一至單元四互動任務與總闖關，即可解鎖完成徽章！`;
+        }
+        if (badgeLabel) badgeLabel.textContent = `探險進行中（${doneCount}/5 關）`;
+      }
+    }
+
+    function exportLearningSummary() {
+      const msgEl = document.getElementById('export-msg');
+      const lines = [
+        `南勢阿美語單字詞探險站｜小組學習成果摘要（無個資版）`,
+        `核心語料：01_南勢阿美生活會話第一冊conversation_book.pdf`,
+        `--------------------------------------------------`,
+        `已熟練單字數：${appState.masteredVocab.length} / ${VOCAB_BANK.length} 詞`,
+        `單元一選擇題完成：${appState.u1Solved.length} / ${U1_QUESTIONS.length} 題`,
+        `單元二配對完成：${appState.u2MatchedIds.length} / ${U2_PAIRS.length} 組`,
+        `單元三排序完成：${appState.u3Solved.length} / ${U3_ORDERS.length} 句`,
+        `單元四拼寫完成：${appState.u4Solved.length} / ${U4_INPUTS.length} 題`,
+        `最終綜合任務完成：${appState.finalSolved.length} / ${FINAL_QUESTIONS.length} 題`,
+        `學生自評紀錄：問候家人=${appState.selfAssess.self1 || '未填'} / 詞彙分辨=${appState.selfAssess.self2 || '未填'} / 小組合作=${appState.selfAssess.self3 || '未填'}`,
+        `--------------------------------------------------`,
+        `最近操作紀錄：`,
+        ...(appState.logs.length ? appState.logs : [`尚無操作紀錄`])
+      ].join('\n');
+
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === 'function') {
+          window.notebookAppApi.triggerFileDownload({
+            content: lines,
+            contentType: 'text/plain',
+            encoding: 'UTF-8',
+            filename: 'nanshi_amis_learning_summary.txt'
+          });
+          if (msgEl) msgEl.textContent = `✓ 已匯出純文字學習成果摘要檔案（不含任何個人資料）。`;
+        } else {
+          if (msgEl) msgEl.textContent = `✓ 已產生學習摘要（目前預覽環境未啟用下載通道，教師可直接檢視上方完成狀態與操作紀錄）。`;
+        }
+      } catch (e) {
+        if (msgEl) msgEl.textContent = `目前預覽環境無法下載檔案，請直接檢視畫面上的學習紀錄。`;
+      }
+    }
+
+    function resetAllProgress(btn) {
+      if (btn && btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.textContent = `請再點一次確認重設所有進度`;
+        return;
+      }
+      if (btn) {
+        btn.dataset.armed = 'false';
+        btn.textContent = `重設全部學習進度`;
+      }
+      appState = {
+        masteredVocab: [],
+        groupTasks: { u1_coop1: false, u1_coop2: false },
+        u1Index: 0,
+        u1Solved: [],
+        u2MatchedIds: [],
+        u3Index: 0,
+        u3Solved: [],
+        u4Index: 0,
+        u4Solved: [],
+        finalIndex: 0,
+        finalSolved: [],
+        selfAssess: { self1: ``, self2: ``, self3: `` },
+        logs: [`已重新開始全部學習任務`]
+      };
+      u2SelectedLeft = null;
+      u2RightOrder = shuffleArray(U2_PAIRS);
+      initU3Tokens();
+      restoreControlsFromState();
+      renderAllUnitVocabs();
+      renderU1Question();
+      renderU2Match();
+      renderU3Order();
+      renderU4Spelling();
+      renderFinalQuiz();
+      filterVocabBank();
+      renderLogs();
+      persistState();
+    }
+
+    /* ========================
+       10. 初始化與 Shim 狀態載入
+       ======================== */
+    async function initApp() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === 'object') {
+            appState = {
+              masteredVocab: Array.isArray(saved.masteredVocab) ? saved.masteredVocab : [],
+              groupTasks: saved.groupTasks || { u1_coop1: false, u1_coop2: false },
+              u1Index: typeof saved.u1Index === 'number' ? saved.u1Index : 0,
+              u1Solved: Array.isArray(saved.u1Solved) ? saved.u1Solved : [],
+              u2MatchedIds: Array.isArray(saved.u2MatchedIds) ? saved.u2MatchedIds : [],
+              u3Index: typeof saved.u3Index === 'number' ? saved.u3Index : 0,
+              u3Solved: Array.isArray(saved.u3Solved) ? saved.u3Solved : [],
+              u4Index: typeof saved.u4Index === 'number' ? saved.u4Index : 0,
+              u4Solved: Array.isArray(saved.u4Solved) ? saved.u4Solved : [],
+              finalIndex: typeof saved.finalIndex === 'number' ? saved.finalIndex : 0,
+              finalSolved: Array.isArray(saved.finalSolved) ? saved.finalSolved : [],
+              selfAssess: saved.selfAssess || { self1: ``, self2: ``, self3: `` },
+              logs: Array.isArray(saved.logs) ? saved.logs : []
+            };
+          }
+        }
+      } catch (e) {
+        // Use clean initial state
+      }
+
+      initU3Tokens();
+      restoreControlsFromState();
+      renderAllUnitVocabs();
+      renderU1Question();
+      renderU2Match();
+      renderU3Order();
+      renderU4Spelling();
+      renderFinalQuiz();
+      filterVocabBank();
+      renderLogs();
+      updateProgressUI();
+
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+          window.notebookAppApi.notifyAppReady();
+        }
+      } catch (e) {}
+    }
+
+    initApp();
+  </script>
+</body>
+</html>
